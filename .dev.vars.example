@@ -1,0 +1,13 @@
+# Local Cloudflare Pages Functions testing variables (.dev.vars)
+# Copy this file to .dev.vars locally and fill in real values.
+# NEVER commit .dev.vars or real secrets to GitHub.
+
+# Required Secrets (configure in Cloudflare Pages -> Settings -> Environment variables -> Encrypt)
+ADMIN_PASSWORD=replace-with-strong-admin-password
+SESSION_SECRET=replace-with-random-64-char-hex-secret
+GITHUB_TOKEN=replace-with-github-fine-grained-pat
+
+# Non-secret Repository Configuration
+GITHUB_OWNER=your-github-username-or-org
+GITHUB_REPO=your-mth-repo-name
+GITHUB_BRANCH=main

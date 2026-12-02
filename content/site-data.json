@@ -1,0 +1,828 @@
+{
+  "company": {
+    "name": {
+      "en": "MTH Construction & Erection",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন"
+    },
+    "tagline": {
+      "en": "Strength • Trust • Growth",
+      "bn": "শক্তি • বিশ্বাস • প্রবৃদ্ধি"
+    },
+    "establishmentYear": "",
+    "aboutTitle": {
+      "en": "Built on Strength. Driven by Trust.",
+      "bn": "শক্তির ওপর প্রতিষ্ঠিত। বিশ্বাসে পরিচালিত।"
+    },
+    "aboutDescription": {
+      "en": "MTH Construction & Erection is a construction and engineering company based in Anowara, Chattogram, Bangladesh. Guided by the values of Strength, Trust and Growth, the company aims to provide dependable construction and engineering solutions.",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন বাংলাদেশের চট্টগ্রামের আনোয়ারায় অবস্থিত একটি নির্মাণ ও প্রকৌশল প্রতিষ্ঠান। শক্তি, বিশ্বাস এবং প্রবৃদ্ধির মূল্যবোধকে ধারণ করে কোম্পানিটি নির্ভরযোগ্য নির্মাণ ও প্রকৌশল সমাধান প্রদানে প্রতিশ্রুতিবদ্ধ।"
+    },
+    "companyHistory": {
+      "en": "Headquartered near the China Economic Zone corridor in Boirag, Anowara, Chattogram, MTH Construction & Erection serves residential, commercial, and industrial construction requirements with civil engineering discipline and structured field execution.",
+      "bn": "চট্টগ্রামের আনোয়ারার বৈরাগ এলাকায় চায়না ইকোনমিক জোন সংলগ্ন প্রধান কার্যালয় থেকে এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন আবাসিক, বাণিজ্যিক এবং শিল্প খাতের নির্মাণ প্রকল্পে সিভিল ইঞ্জিনিয়ারিং মানদণ্ড ও সুশৃঙ্খল বাস্তবায়ন সেবা প্রদান করে।"
+    },
+    "mission": {
+      "en": "To execute civil construction, structural steel erection, and engineering consultancy works with strict safety discipline, transparent client communication, and enduring structural quality.",
+      "bn": "কঠোর নিরাপত্তা শৃঙ্খলা, স্বচ্ছ যোগাযোগ এবং দীর্ঘস্থায়ী কাঠামোগত মানের সাথে সিভিল নির্মাণ, স্টিল স্ট্রাকচার ইরেকশন ও প্রকৌশল পরামর্শ সেবা প্রদান করা।"
+    },
+    "vision": {
+      "en": "To grow as a trusted engineering partner across Chattogram and Bangladesh, supporting modern industrial zones, infrastructure corridors, and resilient commercial developments.",
+      "bn": "চট্টগ্রাম এবং সমগ্র বাংলাদেশে আধুনিক শিল্পাঞ্চল, অবকাঠামো ও বাণিজ্যিক উন্নয়নে একটি বিশ্বস্ত প্রকৌশল অংশীদার হিসেবে প্রতিষ্ঠিত হওয়া।"
+    },
+    "coreValuesLabel": {
+      "en": "Strength • Trust • Growth",
+      "bn": "শক্তি • বিশ্বাস • প্রবৃদ্ধি"
+    }
+  },
+  "chairman": {
+    "name": {
+      "en": "Engr. Md. Tuhin",
+      "bn": "ইঞ্জি. মো. তুহিন"
+    },
+    "designation": {
+      "en": "Chairman",
+      "bn": "চেয়ারম্যান"
+    },
+    "qualification": {
+      "en": "BSc in Civil Engineer (MIEB)",
+      "bn": "বিএসসি ইন সিভিল ইঞ্জিনিয়ার (MIEB)"
+    },
+    "biography": {
+      "en": "Engr. Md. Tuhin, Chairman of MTH Construction & Erection, holds a BSc in Civil Engineering (MIEB). Under his technical leadership, the organization focuses on engineering integrity, client-oriented coordination, and accountable construction practices across civil building works, structural erection, and regional development projects in Chattogram.",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন-এর চেয়ারম্যান ইঞ্জি. মো. তুহিন বিএসসি ইন সিভিল ইঞ্জিনিয়ারিং (MIEB) ডিগ্রিধারী। তাঁর কারিগরি নেতৃত্বে প্রতিষ্ঠানটি চট্টগ্রামে সিভিল নির্মাণ, স্টিল স্ট্রাকচার ইরেকশন এবং আঞ্চলিক উন্নয়ন প্রকল্পে প্রকৌশলগত মান, গ্রাহককেন্দ্রিক সমন্বয় ও দায়িত্বশীল নির্মাণ অনুশীলনে গুরুত্বারোপ করে।"
+    },
+    "image": "/assets/aistudio/Chairman_Image__44fa498b.png",
+    "phone": "+8801722-676477"
+  },
+  "contact": {
+    "chairmanPhone": "+8801722-676477",
+    "officePhone": "+8801833-233738",
+    "email": "mth.info.bd@gmail.com",
+    "address": {
+      "en": "Hazi Abdul Haque Tower, China Economic Zone, Tunnel Road, Boirag-4376, Anowara, Chattogram, Bangladesh.",
+      "bn": "হাজী আব্দুল হক টাওয়ার, চায়না ইকোনমিক জোন, টানেল রোড, বৈরাগ-৪৩৭৬, আনোয়ারা, চট্টগ্রাম, বাংলাদেশ।"
+    },
+    "whatsappNumber": "8801722676477",
+    "whatsappDefaultMessage": {
+      "en": "Hello MTH Construction & Erection, I would like to discuss a construction/engineering project.",
+      "bn": "আসসালামু আলাইকুম, আমি এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন-এর সাথে একটি নির্মাণ/প্রকৌশল প্রকল্প নিয়ে কথা বলতে চাই।"
+    },
+    "googleMapsUrl": "https://maps.google.com/?q=Boirag+Anowara+Chattogram+Bangladesh",
+    "socialLinks": [
+      {
+        "id": "fb",
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "",
+        "enabled": false
+      },
+      {
+        "id": "li",
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "",
+        "enabled": false
+      },
+      {
+        "id": "yt",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "",
+        "enabled": false
+      }
+    ]
+  },
+  "homepage": {
+    "heroHeadline": {
+      "en": "Engineered Steel Frames & Industrial Facilities",
+      "bn": "নিরাপদ প্রকৌশল ও নির্ভুল স্টীল স্ট্রাকচার"
+    },
+    "heroSubheadline": {
+      "en": "MTH Construction & Erection is committed to delivering quality-focused construction and engineering solutions with professionalism, integrity and attention to detail.",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন পেশাদারিত্ব, সততা এবং সূক্ষ্ম মনোযোগের সাথে মানসম্মত নির্মাণ ও প্রকৌশল সমাধান প্রদানে প্রতিশ্রুতিবদ্ধ।"
+    },
+    "heroBackgroundImage": "/images/hero/hero-construction.jpg",
+    "heroPrimaryCtaText": {
+      "en": "Explore Our Services",
+      "bn": "আমাদের সেবাসমূহ দেখুন"
+    },
+    "heroPrimaryCtaLink": "/services",
+    "heroSecondaryCtaText": {
+      "en": "Contact Us",
+      "bn": "যোগাযোগ করুন"
+    },
+    "heroSecondaryCtaLink": "/contact",
+    "aboutImage": "/images/hero/about-engineering.jpg",
+    "servicesSectionTitle": {
+      "en": "Comprehensive Construction & Engineering Services",
+      "bn": "সমন্বিত নির্মাণ ও প্রকৌশল সেবাসমূহ"
+    },
+    "servicesSectionSubtitle": {
+      "en": "Provisional service capabilities covering civil works, steel erection, industrial builds, and turnkey project supervision.",
+      "bn": "সিভিল নির্মাণ, স্টিল ইরেকশন, শিল্প কারখানা নির্মাণ এবং প্রকল্প তদারকি সংক্রান্ত প্রস্তাবিত সেবাসমূহ।"
+    },
+    "projectsSectionTitle": {
+      "en": "Project Gallery & Capability Showcase",
+      "bn": "প্রকল্প গ্যালারি ও সক্ষমতা প্রদর্শনী"
+    },
+    "projectsSectionSubtitle": {
+      "en": "Explore construction and structural engineering domains supported by our team.",
+      "bn": "আমাদের দলের সহায়তাযোগ্য নির্মাণ ও স্ট্রাকচারাল প্রকৌশল ক্ষেত্রসমূহ দেখুন।"
+    },
+    "projectsIllustrativeNotice": {
+      "en": "Note: Gallery items labeled 'Illustrative Construction Imagery' represent representative industry photography for visual preview until actual MTH site photos are uploaded via the Admin Panel.",
+      "bn": "দ্রষ্টব্য: 'প্রতিনিধিত্বমূলক নির্মাণ চিত্র' চিহ্নিত ছবিগুলো কেবল দৃশ্যমান নমুনার জন্য ব্যবহৃত স্টক ছবি, যতক্ষণ না অ্যাডমিন প্যানেল থেকে এমটিএইচ-এর প্রকৃত প্রকল্পের ছবি আপলোড করা হয়।"
+    },
+    "whyChooseTitle": {
+      "en": "Why Choose MTH Construction & Erection",
+      "bn": "কেন এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন বেছে নেবেন"
+    },
+    "whyChooseSubtitle": {
+      "en": "Every project engagement is anchored by our founding principles and disciplined civil engineering oversight.",
+      "bn": "প্রতিটি প্রকল্প আমাদের মূল নীতি এবং সুশৃঙ্খল সিভিল ইঞ্জিনিয়ারিং তত্ত্বাবধানে পরিচালিত হয়।"
+    },
+    "processTitle": {
+      "en": "Structured Execution Process",
+      "bn": "আমাদের সুশৃঙ্খল কাজের প্রক্রিয়া"
+    },
+    "processSubtitle": {
+      "en": "From initial site review to final structural handover, each phase follows clear accountability.",
+      "bn": "প্রাথমিক আলোচনা থেকে শুরু করে চূড়ান্ত হস্তান্তর পর্যন্ত প্রতিটি ধাপে সুস্পষ্ট দায়িত্বশীলতা।"
+    },
+    "contactCtaTitle": {
+      "en": "Ready to Discuss Your Construction or Erection Requirement?",
+      "bn": "আপনার নির্মাণ বা স্টিল ইরেকশন প্রকল্প নিয়ে আলোচনা করতে প্রস্তুত?"
+    },
+    "contactCtaSubtitle": {
+      "en": "Connect directly with our Anowara, Chattogram engineering office by phone, email, or WhatsApp for consultations and project inquiries.",
+      "bn": "পরামর্শ ও প্রকল্প সংক্রান্ত তথ্যের জন্য চট্টগ্রাম আনোয়ারায় অবস্থিত আমাদের প্রকৌশল কার্যালয়ে ফোন, ইমেইল বা হোয়াটসঅ্যাপে যোগাযোগ করুন।"
+    },
+    "sectionVisibility": {
+      "topBar": true,
+      "about": true,
+      "services": true,
+      "projects": true,
+      "whyChoose": true,
+      "chairman": true,
+      "process": true,
+      "contactCta": true
+    }
+  },
+  "services": [
+    {
+      "id": "building-construction",
+      "order": 1,
+      "published": true,
+      "image": "/images/services/building-construction.jpg",
+      "title": {
+        "en": "Building Construction",
+        "bn": "ভবন নির্মাণ (Building Construction)"
+      },
+      "shortDescription": {
+        "en": "Residential, commercial, and multi-story reinforced concrete construction executed with strict structural quality control.",
+        "bn": "আবাসিক, বাণিজ্যিক এবং বহুতল আরসিসি ভবন নির্মাণ, কঠোর মান নিয়ন্ত্রণের সাথে।"
+      },
+      "fullDescription": {
+        "en": "End-to-end civil construction for residential apartments, office towers, and commercial complexes—from deep foundation piling and formwork to structural framing and finishing.",
+        "bn": "পাইলিং ও ফাউন্ডেশন থেকে শুরু করে সুপারস্ট্রাকচার ও ফিনিশিং পর্যন্ত আবাসিক ও বাণিজ্যিক ভবনের পূর্ণাঙ্গ সিভিল নির্মাণ সেবা।"
+      },
+      "highlights": {
+        "en": [
+          "Deep foundation & reinforced concrete execution",
+          "Material quality verification & curing discipline",
+          "Coordinated MEP & structural finishing"
+        ],
+        "bn": [
+          "মজবুত ফাউন্ডেশন ও আরসিসি কাঠামো বাস্তবায়ন",
+          "নির্মাণ সামগ্রীর মান যাচাই ও কিউরিং শৃঙ্খলা",
+          "সমন্বিত এমইপি ও ফিনিশিং কাজ"
+        ]
+      }
+    },
+    {
+      "id": "steel-structure-erection",
+      "order": 2,
+      "published": true,
+      "image": "/images/services/steel-structure.jpg",
+      "title": {
+        "en": "Steel Structure & Erection",
+        "bn": "স্টিল স্ট্রাকচার ও ইরেকশন"
+      },
+      "shortDescription": {
+        "en": "Precision fabrication coordination, crane erection, bolt torque verification, and long-span structural steel assemblies.",
+        "bn": "নির্ভুল ফ্যাব্রিকেশন, ক্রেন ইরেকশন ও দীর্ঘ-স্প্যান স্টিল কাঠামো স্থাপন।"
+      },
+      "fullDescription": {
+        "en": "Specialized steel erection services for industrial sheds, warehouses, mezzanine floors, and long-span structural trusses engineered for safety and rapid assembly.",
+        "bn": "শিল্প শেড, গুদামঘর, মেজানাইন ফ্লোর ও ভারী স্টিল ট্রাসের জন্য নিরাপদ ও দ্রুত ইরেকশন সেবা।"
+      },
+      "highlights": {
+        "en": [
+          "Pre-engineered building (PEB) erection",
+          "Heavy truss alignment & high-strength bolting",
+          "Crane rigging & height safety protocols"
+        ],
+        "bn": [
+          "প্রি-ইঞ্জিনিয়ার্ড বিল্ডিং (PEB) ইরেকশন",
+          "হেভি ট্রাস অ্যালাইনমেন্ট ও হাই-টেনশন বোল্টিং",
+          "নিরাপদ ক্রেন ও উচ্চতা নিরাপত্তা ব্যবস্থা"
+        ]
+      }
+    },
+    {
+      "id": "industrial-construction",
+      "order": 3,
+      "published": true,
+      "image": "/images/services/industrial-construction.jpg",
+      "title": {
+        "en": "Industrial Construction",
+        "bn": "শিল্প কারখানা ও স্থাপনা নির্মাণ"
+      },
+      "shortDescription": {
+        "en": "Turnkey industrial bays, factory floors, utility foundations, and economic zone facility construction.",
+        "bn": "ইকোনমিক জোন ও শিল্পাঞ্চলের জন্য ফ্যাক্টরি শেড, হেভি-ডিউটি ফ্লোর ও অবকাঠামো নির্মাণ।"
+      },
+      "fullDescription": {
+        "en": "Purpose-built industrial construction tailored for manufacturing units, logistics parks, and economic zone facilities around Anowara and Chattogram.",
+        "bn": "আনোয়ারা ও চট্টগ্রামের শিল্পাঞ্চল এবং লজিস্টিক পার্কের চাহিদা অনুযায়ী ভারী লোড-সহনশীল কারখানা ও স্থাপনা নির্মাণ।"
+      },
+      "highlights": {
+        "en": [
+          "Heavy machine foundations & trenching",
+          "High-load industrial concrete floor slabs",
+          "Factory boundary walls, drainage & loading bays"
+        ],
+        "bn": [
+          "ভারী মেশিনারি ফাউন্ডেশন ও সার্ভিস ট্রেঞ্চ",
+          "উচ্চ লোড-সহনশীল ইন্ডাস্ট্রিয়াল ফ্লোর স্ল্যাব",
+          "সীমানা প্রাচীর, ড্রেনেজ ও লোডিং বে নির্মাণ"
+        ]
+      }
+    },
+    {
+      "id": "civil-engineering-consultancy",
+      "order": 4,
+      "published": true,
+      "image": "/images/services/civil-consultancy.jpg",
+      "title": {
+        "en": "Civil Engineering Consultancy",
+        "bn": "সিভিল ইঞ্জিনিয়ারিং কনসালটেন্সি"
+      },
+      "shortDescription": {
+        "en": "Structural assessment, architectural coordination, bill-of-quantities estimation, and technical site supervision.",
+        "bn": "কাঠামোগত মূল্যায়ন, বিওকিউ প্রাক্কলন এবং কারিগরি সাইট সুপারভিশন।"
+      },
+      "fullDescription": {
+        "en": "Engineering advisory led by qualified civil engineers covering feasibility assessment, structural layout review, cost estimation, and technical compliance monitoring.",
+        "bn": "অভিজ্ঞ সিভিল প্রকৌশলীদের তত্ত্বাবধানে ফিজিবিলিটি স্ট্যাডি, স্ট্রাকচারাল ড্রয়িং পর্যালোচনা এবং ব্যয় প্রাক্কলন।"
+      },
+      "highlights": {
+        "en": [
+          "BOQ preparation & material specification",
+          "Site layout & structural integrity inspection",
+          "Construction stage technical sign-offs"
+        ],
+        "bn": [
+          "সঠিক বিওকিউ ও নির্মাণ সামগ্রী নির্ধারণ",
+          "সাইট লেআউট ও কাঠামোগত মান পরিদর্শন",
+          "নির্মাণ ধাপ অনুযায়ী কারিগরি অনুমোদন"
+        ]
+      }
+    },
+    {
+      "id": "road-infrastructure",
+      "order": 5,
+      "published": true,
+      "image": "/images/services/road-infrastructure.jpg",
+      "title": {
+        "en": "Road & Infrastructure",
+        "bn": "সড়ক ও অবকাঠামো উন্নয়ন"
+      },
+      "shortDescription": {
+        "en": "Internal industrial roads, culverts, storm drainage networks, and retaining civil structures.",
+        "bn": "শিল্পাঞ্চলের অভ্যন্তরীণ সড়ক, কালভার্ট, ড্রেনেজ এবং রিটেইনিং ওয়াল নির্মাণ।"
+      },
+      "fullDescription": {
+        "en": "Site grading, rigid and flexible pavements, retaining walls, and drainage infrastructure engineered to withstand coastal monsoon conditions.",
+        "bn": "উপকূলীয় বর্ষা সহনশীল করে সাইট গ্রেডিং, আরসিসি সড়ক, রিটেইনিং ওয়াল ও ড্রেনেজ ব্যবস্থা নির্মাণ।"
+      },
+      "highlights": {
+        "en": [
+          "Heavy-traffic concrete & asphalt roadways",
+          "Box culverts & stormwater drainage networks",
+          "Earthwork compaction & slope protection"
+        ],
+        "bn": [
+          "ভারী যানবাহন চলাচলের উপযোগী সড়ক নির্মাণ",
+          "বক্স কালভার্ট ও বৃষ্টির পানি নিষ্কাশন নালা",
+          "মাটি ভরাট কমপ্যাকশন ও ঢাল সংরক্ষণ"
+        ]
+      }
+    },
+    {
+      "id": "renovation-maintenance",
+      "order": 6,
+      "published": true,
+      "image": "/images/services/renovation-maintenance.jpg",
+      "title": {
+        "en": "Renovation & Maintenance",
+        "bn": "সংস্কার ও রক্ষণাবেক্ষণ"
+      },
+      "shortDescription": {
+        "en": "Structural strengthening, waterproofing, industrial cladding replacement, and facility retrofits.",
+        "bn": "কাঠামোগত সংস্কার, ওয়াটারপ্রুফিং এবং শিল্প ও বাণিজ্যিক ভবনের আধুনিকায়ন।"
+      },
+      "fullDescription": {
+        "en": "Dependable upgrading and remedial civil maintenance for active warehouses, offices, and residential properties with minimal operational downtime.",
+        "bn": "চলমান কারখানা, অফিস এবং ভবনের কার্যক্রম ব্যাহত না করেই দক্ষ সংস্কার ও রক্ষণাবেক্ষণ সেবা।"
+      },
+      "highlights": {
+        "en": [
+          "Structural crack repair & retrofitting",
+          "Roof sheeting & waterproofing renewal",
+          "Industrial facility maintenance contracts"
+        ],
+        "bn": [
+          "স্ট্রাকচারাল ফাটল মেরামত ও রেট্রোফিটিং",
+          "রুফ শিটিং ও ওয়াটারপ্রুফিং নবায়ন",
+          "নিয়মিত অবকাঠামো রক্ষণাবেক্ষণ সেবা"
+        ]
+      }
+    },
+    {
+      "id": "project-management",
+      "order": 7,
+      "published": true,
+      "image": "/images/services/project-management.jpg",
+      "title": {
+        "en": "Project Management",
+        "bn": "প্রজেক্ট ম্যানেজমেন্ট"
+      },
+      "shortDescription": {
+        "en": "Schedule planning, contractor coordination, safety enforcement, and milestone cost tracking.",
+        "bn": "সময়সূচি পরিকল্পনা, নিরাপত্তা তদারকি ও প্রকল্পের ব্যয় নিয়ন্ত্রণ।"
+      },
+      "fullDescription": {
+        "en": "Single-point construction management ensuring trades, materials, quality inspections, and client reporting stay aligned to delivery timelines.",
+        "bn": "মালামাল সরবরাহ, শ্রমিক সমন্বয় ও সময়মতো প্রকল্প হস্তান্তরের জন্য সুশৃঙ্খল প্রজেক্ট ম্যানেজমেন্ট।"
+      },
+      "highlights": {
+        "en": [
+          "Milestone scheduling & progress tracking",
+          "Vendor & material procurement oversight",
+          "Daily HSE & site reporting"
+        ],
+        "bn": [
+          "মাইলস্টোন ভিত্তিক কাজের অগ্রগতি পর্যবেক্ষণ",
+          "ভেন্ডর ও নির্মাণ সামগ্রী ক্রয় তদারকি",
+          "দৈনিক সাইট ও নিরাপত্তা প্রতিবেদন"
+        ]
+      }
+    },
+    {
+      "id": "interior-exterior-work",
+      "order": 8,
+      "published": true,
+      "image": "/images/services/interior-exterior.jpg",
+      "title": {
+        "en": "Interior & Exterior Work",
+        "bn": "ইন্টেরিয়র ও এক্সটেরিয়র কাজ"
+      },
+      "shortDescription": {
+        "en": "Modern curtain glazing, exterior cladding, office partitioning, ceiling systems, and architectural finishes.",
+        "bn": "আধুনিক গ্লাস ফ্যাসাড, এক্সটেরিয়র ক্ল্যাডিং, অফিস পার্টিশন ও ফিনিশিং কাজ।"
+      },
+      "fullDescription": {
+        "en": "Weather-resilient building exteriors paired with functional corporate office and residential interior finishing.",
+        "bn": "আবহাওয়া-সহনশীল আধুনিক এক্সটেরিয়র এবং কার্যকর কর্পোরেট ও আবাসিক ইন্টেরিয়র ফিনিশিং।"
+      },
+      "highlights": {
+        "en": [
+          "ACP cladding & aluminum curtain walling",
+          "Corporate office layout & acoustic ceilings",
+          "Exterior weather-coat & protective painting"
+        ],
+        "bn": [
+          "এসিপি ক্ল্যাডিং ও অ্যালুমিনিয়াম গ্লাস ফ্যাসাড",
+          "কর্পোরেট অফিস ফিনিশিং ও সিলিং সিস্টেম",
+          "আবহাওয়া-রোধী এক্সটেরিয়র পেইন্টিং"
+        ]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "illustrative-steel-erection",
+      "order": 1,
+      "published": true,
+      "featured": true,
+      "isIllustrative": true,
+      "category": {
+        "en": "Steel Erection",
+        "bn": "স্টিল ইরেকশন"
+      },
+      "title": {
+        "en": "Structural Steel Framing & Truss Assembly",
+        "bn": "স্ট্রাকচারাল স্টিল ফ্রেমিং ও ট্রাস অ্যাসেম্বলি"
+      },
+      "shortDescription": {
+        "en": "Illustrative showcase of high-bay steel erection, crane lifting, and bolted structural connections.",
+        "bn": "হেভি স্টিল ইরেকশন, ক্রেন লিফটিং ও বোল্টেড জয়েন্টের প্রতিনিধিত্বমূলক নমুনা চিত্র।"
+      },
+      "fullDescription": {
+        "en": "Illustrative representation of industrial steel structure assembly capabilities including heavy column erection, roof purlins, bracing systems, and precision alignment tolerances.",
+        "bn": "শিল্প কারখানার জন্য ভারী স্টিল কলাম স্থাপন, রুফ পার্লিন, ব্রেসিং এবং নির্ভুল অ্যালাইনমেন্ট সক্ষমতার নমুনা প্রদর্শনী।"
+      },
+      "location": {
+        "en": "Industrial Corridor Domain (Illustrative)",
+        "bn": "শিল্পাঞ্চল ক্ষেত্র (নমুনা চিত্র)"
+      },
+      "dateLabel": {
+        "en": "Capability Showcase",
+        "bn": "সক্ষমতা প্রদর্শনী"
+      },
+      "images": [
+        "/images/projects/illustrative-steel-erection.jpg"
+      ],
+      "scopeTags": {
+        "en": [
+          "Steel Erection",
+          "Crane Rigging",
+          "PEB Systems"
+        ],
+        "bn": [
+          "স্টিল ইরেকশন",
+          "ক্রেন রিগিং",
+          "পিইবি সিস্টেম"
+        ]
+      }
+    },
+    {
+      "id": "illustrative-commercial-building",
+      "order": 2,
+      "published": true,
+      "featured": true,
+      "isIllustrative": true,
+      "category": {
+        "en": "Building Construction",
+        "bn": "ভবন নির্মাণ"
+      },
+      "title": {
+        "en": "Multi-Story Commercial Tower Construction",
+        "bn": "বহুতল বাণিজ্যিক ভবন নির্মাণ"
+      },
+      "shortDescription": {
+        "en": "Illustrative view of reinforced concrete frame construction, tower crane coordination, and slab casting.",
+        "bn": "আরসিসি ফ্রেম নির্মাণ ও টাওয়ার ক্রেন সমন্বয়ের প্রতিনিধিত্বমূলক নমুনা চিত্র।"
+      },
+      "fullDescription": {
+        "en": "Representative commercial civil construction domain highlighting multi-floor formwork engineering, rebar detailing, and structural supervision standards.",
+        "bn": "বহুতল বাণিজ্যিক ভবনের ফর্মওয়ার্ক, রড বাইন্ডিং এবং স্ট্রাকচারাল তদারকি মানদণ্ডের নমুনা প্রদর্শনী।"
+      },
+      "location": {
+        "en": "Commercial Urban Domain (Illustrative)",
+        "bn": "বাণিজ্যিক নগর ক্ষেত্র (নমুনা চিত্র)"
+      },
+      "dateLabel": {
+        "en": "Capability Showcase",
+        "bn": "সক্ষমতা প্রদর্শনী"
+      },
+      "images": [
+        "/images/projects/illustrative-commercial-tower.jpg"
+      ],
+      "scopeTags": {
+        "en": [
+          "RCC Superstructure",
+          "Formwork",
+          "Civil Supervision"
+        ],
+        "bn": [
+          "আরসিসি কাঠামো",
+          "ফর্মওয়ার্ক",
+          "সিভিল তদারকি"
+        ]
+      }
+    },
+    {
+      "id": "illustrative-industrial-shed",
+      "order": 3,
+      "published": true,
+      "featured": true,
+      "isIllustrative": true,
+      "category": {
+        "en": "Industrial Facility",
+        "bn": "শিল্প স্থাপনা"
+      },
+      "title": {
+        "en": "Economic Zone Warehouse & Manufacturing Shed",
+        "bn": "ইকোনমিক জোন গুদাম ও কারখানা শেড"
+      },
+      "shortDescription": {
+        "en": "Illustrative imagery of wide-span manufacturing bays, industrial ventilation, and heavy floor slabs.",
+        "bn": "প্রশস্ত স্প্যানের ফ্যাক্টরি শেড ও হেভি-ডিউটি ফ্লোর স্ল্যাবের প্রতিনিধিত্বমূলক চিত্র।"
+      },
+      "fullDescription": {
+        "en": "Designed to demonstrate the scale and structural clarity of logistics hubs and factory sheds supported across industrial corridors in Anowara and Chattogram.",
+        "bn": "আনোয়ারা ও চট্টগ্রামের শিল্পাঞ্চলে লজিস্টিক পার্ক এবং কারখানা শেড নির্মাণের কাঠামোগত সক্ষমতা প্রদর্শনের নমুনা।"
+      },
+      "location": {
+        "en": "Economic Zone Domain (Illustrative)",
+        "bn": "ইকোনমিক জোন ক্ষেত্র (নমুনা চিত্র)"
+      },
+      "dateLabel": {
+        "en": "Capability Showcase",
+        "bn": "সক্ষমতা প্রদর্শনী"
+      },
+      "images": [
+        "/images/projects/illustrative-industrial-shed.jpg"
+      ],
+      "scopeTags": {
+        "en": [
+          "Industrial Bays",
+          "Heavy Flooring",
+          "Turnkey Works"
+        ],
+        "bn": [
+          "ইন্ডাস্ট্রিয়াল বে",
+          "হেভি ফ্লোরিং",
+          "টার্নকি কাজ"
+        ]
+      }
+    },
+    {
+      "id": "illustrative-corporate-facade",
+      "order": 4,
+      "published": true,
+      "featured": true,
+      "isIllustrative": true,
+      "category": {
+        "en": "Architecture & Facade",
+        "bn": "আর্কিটেকচার ও ফ্যাসাড"
+      },
+      "title": {
+        "en": "Corporate Office Facade & Exterior Envelope",
+        "bn": "কর্পোরেট অফিস ফ্যাসাড ও এক্সটেরিয়র"
+      },
+      "shortDescription": {
+        "en": "Illustrative exterior curtain-wall glazing, structural cladding, and modern commercial architecture.",
+        "bn": "আধুনিক কার্টেন-ওয়াল গ্লাস ও এক্সটেরিয়র ক্ল্যাডিংয়ের প্রতিনিধিত্বমূলক নমুনা চিত্র।"
+      },
+      "fullDescription": {
+        "en": "Representative commercial envelope work illustrating high-wind-load facade systems, glass mullions, and durable architectural finishes.",
+        "bn": "বাণিজ্যিক ভবনের টেকসই এক্সটেরিয়র ফিনিশ, গ্লাস ফ্যাসাড এবং আধুনিক স্থাপত্যশৈলীর প্রতিনিধিত্বমূলক চিত্র।"
+      },
+      "location": {
+        "en": "Corporate Development Domain (Illustrative)",
+        "bn": "কর্পোরেট ভবন ক্ষেত্র (নমুনা চিত্র)"
+      },
+      "dateLabel": {
+        "en": "Capability Showcase",
+        "bn": "সক্ষমতা প্রদর্শনী"
+      },
+      "images": [
+        "/images/projects/illustrative-bridge-viaduct.jpg"
+      ],
+      "scopeTags": {
+        "en": [
+          "Glass Facade",
+          "Exterior Finish",
+          "Structural Cladding"
+        ],
+        "bn": [
+          "গ্লাস ফ্যাসাড",
+          "এক্সটেরিয়র ফিনিশ",
+          "ক্ল্যাডিং"
+        ]
+      }
+    }
+  ],
+  "whyChoosePillars": [
+    {
+      "id": "strength",
+      "icon": "shield",
+      "title": {
+        "en": "Strength",
+        "bn": "শক্তি (Strength)"
+      },
+      "description": {
+        "en": "Every foundation, beam, and steel member is executed with strict material standards and engineering rigor built to endure coastal and industrial loads.",
+        "bn": "উপকূলীয় ও শিল্প লোড সহনশীল করে প্রতিটি ফাউন্ডেশন ও স্টিল কাঠামো কঠোর প্রকৌশল মানদণ্ডে নির্মাণ করা হয়।"
+      }
+    },
+    {
+      "id": "trust",
+      "icon": "handshake",
+      "title": {
+        "en": "Trust",
+        "bn": "বিশ্বাস (Trust)"
+      },
+      "description": {
+        "en": "Clear specifications, honest cost accountability, and direct leadership accessibility keep clients informed throughout every milestone.",
+        "bn": "স্বচ্ছ হিসাব, সঠিক স্পেসিফিকেশন এবং নেতৃত্বের সরাসরি যোগাযোগ প্রতিটি ধাপে গ্রাহকের আস্থা নিশ্চিত করে।"
+      }
+    },
+    {
+      "id": "growth",
+      "icon": "trending",
+      "title": {
+        "en": "Growth",
+        "bn": "প্রবৃদ্ধি (Growth)"
+      },
+      "description": {
+        "en": "Enabling sustainable expansion for industrial parks, infrastructure corridors, and modern commercial developments across Bangladesh.",
+        "bn": "বাংলাদেশের শিল্পাঞ্চল, অবকাঠামো ও আধুনিক বাণিজ্যিক স্থাপনার টেকসই সম্প্রসারণে সহায়ক ভূমিকা।"
+      }
+    },
+    {
+      "id": "quality-focused",
+      "icon": "check",
+      "title": {
+        "en": "Quality-Focused Approach",
+        "bn": "মান-কেন্দ্রিক দৃষ্টিভঙ্গি"
+      },
+      "description": {
+        "en": "Systematic inspection checklists verify concrete mix strength, weld integrity, and finishing tolerances before sign-off.",
+        "bn": "কাজ হস্তান্তরের পূর্বে কংক্রিটের মান, ওয়েল্ডিং এবং ফিনিশিং সূক্ষ্মভাবে যাচাই করা হয়।"
+      }
+    },
+    {
+      "id": "professional-commitment",
+      "icon": "award",
+      "title": {
+        "en": "Professional Commitment",
+        "bn": "পেশাদার অঙ্গীকার"
+      },
+      "description": {
+        "en": "Guided by civil engineering best practices and workplace safety standards across all site operations.",
+        "bn": "প্রতিটি সাইট পরিচালনায় সিভিল ইঞ্জিনিয়ারিং নীতিমালা এবং কর্মক্ষেত্রের নিরাপত্তা নিশ্চিত করা হয়।"
+      }
+    },
+    {
+      "id": "client-oriented",
+      "icon": "users",
+      "title": {
+        "en": "Client-Oriented Service",
+        "bn": "গ্রাহককেন্দ্রিক সেবা"
+      },
+      "description": {
+        "en": "Tailored execution plans aligned to each client's technical requirements, operational schedule, and budget parameters.",
+        "bn": "গ্রাহকের কারিগরি চাহিদা, সময়সীমা এবং বাজেটের সাথে সামঞ্জস্য রেখে কার্যকর প্রকল্প পরিকল্পনা।"
+      }
+    }
+  ],
+  "workProcess": [
+    {
+      "id": "step-1",
+      "stepNumber": "01",
+      "title": {
+        "en": "Initial Consultation",
+        "bn": "প্রাথমিক আলোচনা"
+      },
+      "description": {
+        "en": "We review your project requirements, site location, structural goals, and target schedule with our engineering team.",
+        "bn": "আমাদের প্রকৌশল দলের সাথে আপনার প্রকল্পের চাহিদা, সাইটের অবস্থান ও সময়সীমা পর্যালোচনা করা হয়।"
+      }
+    },
+    {
+      "id": "step-2",
+      "stepNumber": "02",
+      "title": {
+        "en": "Project Planning",
+        "bn": "প্রকল্প পরিকল্পনা"
+      },
+      "description": {
+        "en": "Preparation of scope breakdown, BOQ estimates, execution milestones, and resource mobilization roadmaps.",
+        "bn": "কাজের পরিধি নির্ধারণ, বিওকিউ প্রাক্কলন এবং ধাপে ধাপে বাস্তবায়ন রোডম্যাপ প্রস্তুত করা হয়।"
+      }
+    },
+    {
+      "id": "step-3",
+      "stepNumber": "03",
+      "title": {
+        "en": "Engineering & Preparation",
+        "bn": "প্রকৌশল ও প্রস্তুতি"
+      },
+      "description": {
+        "en": "Structural drawing verification, material quality vetting, site clearing, and safety setup ahead of civil or steel works.",
+        "bn": "নির্মাণ শুরুর পূর্বে ড্রয়িং যাচাই, মালামালের মান পরীক্ষা এবং সাইটের নিরাপত্তা প্রস্তুতি সম্পন্ন করা হয়।"
+      }
+    },
+    {
+      "id": "step-4",
+      "stepNumber": "04",
+      "title": {
+        "en": "Construction & Execution",
+        "bn": "নির্মাণ ও বাস্তবায়ন"
+      },
+      "description": {
+        "en": "Coordinated site work across foundation, RCC structures, steel erection, and finishing with active civil supervision.",
+        "bn": "অভিজ্ঞ প্রকৌশলীদের তত্ত্বাবধানে ফাউন্ডেশন, আরসিসি, স্টিল ইরেকশন ও ফিনিশিং কাজ সম্পন্ন করা হয়।"
+      }
+    },
+    {
+      "id": "step-5",
+      "stepNumber": "05",
+      "title": {
+        "en": "Quality Review",
+        "bn": "মান যাচাই ও পর্যালোচনা"
+      },
+      "description": {
+        "en": "Thorough structural inspection, level alignment checks, and joint client walkthroughs to resolve every punch-list item.",
+        "bn": "কাঠামোগত মান, অ্যালাইনমেন্ট এবং গ্রাহকের সাথে যৌথ পরিদর্শনের মাধ্যমে চূড়ান্ত ত্রুটিমুক্ত অবস্থা নিশ্চিত করা হয়।"
+      }
+    },
+    {
+      "id": "step-6",
+      "stepNumber": "06",
+      "title": {
+        "en": "Project Handover",
+        "bn": "প্রকল্প হস্তান্তর"
+      },
+      "description": {
+        "en": "Structured completion documentation and formal handover ready for safe occupancy or industrial operations.",
+        "bn": "সম্পূর্ণ ডকুমেন্টেশন সহ ব্যবহারের বা শিল্প পরিচালনার জন্য উপযোগী অবস্থায় আনুষ্ঠানিক হস্তান্তর।"
+      }
+    }
+  ],
+  "seo": {
+    "siteTitle": {
+      "en": "MTH Construction & Erection | Strength • Trust • Growth",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন | শক্তি • বিশ্বাস • প্রবৃদ্ধি"
+    },
+    "metaDescription": {
+      "en": "MTH Construction & Erection provides civil construction, structural steel erection, and engineering solutions in Anowara, Chattogram, Bangladesh.",
+      "bn": "চট্টগ্রামের আনোয়ারায় অবস্থিত এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন নির্ভরযোগ্য সিভিল নির্মাণ, স্টিল স্ট্রাকচার ইরেকশন এবং প্রকৌশল সেবা প্রদান করে।"
+    },
+    "ogImage": "/assets/aistudio/MTH_Logo_005f69c5.jpg",
+    "pageTitles": {
+      "home": {
+        "en": "MTH Construction & Erection | Civil & Steel Engineering Bangladesh",
+        "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন | সিভিল ও স্টিল ইঞ্জিনিয়ারিং"
+      },
+      "about": {
+        "en": "About Us | MTH Construction & Erection",
+        "bn": "আমাদের সম্পর্কে | এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন"
+      },
+      "services": {
+        "en": "Our Services | MTH Construction & Erection",
+        "bn": "আমাদের সেবাসমূহ | এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন"
+      },
+      "projects": {
+        "en": "Project Showcase | MTH Construction & Erection",
+        "bn": "প্রকল্প প্রদর্শনী | এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন"
+      },
+      "chairman": {
+        "en": "Chairman Profile – Engr. Md. Tuhin | MTH Construction & Erection",
+        "bn": "চেয়ারম্যান পরিচিতি – ইঞ্জি. মো. তুহিন | এমটিএইচ কনস্ট্রাকশন"
+      },
+      "contact": {
+        "en": "Contact Us | MTH Construction & Erection",
+        "bn": "যোগাযোগ | এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন"
+      }
+    },
+    "pageDescriptions": {
+      "home": {
+        "en": "Building Tomorrow with Strength, Trust & Excellence in Anowara, Chattogram, Bangladesh.",
+        "bn": "আনোয়ারা, চট্টগ্রামে শক্তি, বিশ্বাস ও উৎকর্ষতা নিয়ে আগামী দিনের নির্মাণ।"
+      },
+      "about": {
+        "en": "Learn about MTH Construction & Erection's mission, vision, and engineering values.",
+        "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন-এর লক্ষ্য, উদ্দেশ্য ও প্রকৌশল মূল্যবোধ সম্পর্কে জানুন।"
+      },
+      "services": {
+        "en": "Explore civil construction, steel structure erection, industrial building, and engineering consultancy services.",
+        "bn": "সিভিল নির্মাণ, স্টিল স্ট্রাকচার ইরেকশন, শিল্প স্থাপনা ও প্রকৌশল কনসালটেন্সি সেবা দেখুন।"
+      },
+      "projects": {
+        "en": "View representative construction and structural steel capability showcases from MTH Construction & Erection.",
+        "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন-এর নির্মাণ ও স্টিল স্ট্রাকচার সক্ষমতার প্রদর্শনী দেখুন।"
+      },
+      "chairman": {
+        "en": "Profile of Engr. Md. Tuhin, BSc in Civil Engineer (MIEB), Chairman of MTH Construction & Erection.",
+        "bn": "ইঞ্জি. মো. তুহিন, বিএসসি ইন সিভিল ইঞ্জিনিয়ার (MIEB), চেয়ারম্যান, এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন।"
+      },
+      "contact": {
+        "en": "Contact MTH Construction & Erection at Hazi Abdul Haque Tower, China Economic Zone, Boirag-4376, Anowara, Chattogram.",
+        "bn": "হাজী আব্দুল হক টাওয়ার, চায়না ইকোনমিক জোন, বৈরাগ-৪৩৭৬, আনোয়ারা, চট্টগ্রামে যোগাযোগ করুন।"
+      }
+    }
+  },
+  "settings": {
+    "logoUrl": "/assets/aistudio/MTH_Logo_005f69c5.jpg",
+    "faviconUrl": "/assets/aistudio/MTH_Logo_005f69c5.jpg",
+    "primaryColor": "#182B52",
+    "secondaryColor": "#C6A449",
+    "languageFeatureEnabled": true,
+    "defaultLanguage": "en",
+    "showSocialLinks": false,
+    "footerDescription": {
+      "en": "MTH Construction & Erection — Delivering dependable civil engineering, building construction, and steel erection solutions from Anowara, Chattogram.",
+      "bn": "এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন — আনোয়ারা, চট্টগ্রাম থেকে নির্ভরযোগ্য সিভিল প্রকৌশল, ভবন নির্মাণ ও স্টিল ইরেকশন সেবা।"
+    },
+    "copyrightText": {
+      "en": "© 2025 MTH Construction & Erection. All Rights Reserved.",
+      "bn": "© ২০২৫ এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
+    }
+  },
+  "updatedAt": "2026-12-01T00:00:00.000Z"
+}

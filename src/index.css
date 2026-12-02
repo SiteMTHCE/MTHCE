@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Hind Siliguri", Georgia, serif;
+  --font-sans: "DM Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mth-navy: #182B52;
+  --color-mth-navy-dark: #122140;
+  --color-mth-gold: #C6A449;
+  --color-mth-gold-hover: #B08F36;
+  --color-mth-surface: #F6F8FB;
+  --color-mth-ink: #1F2633;
+  --color-mth-muted: #525B68;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-mth-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Kinetic Architectural Marquee (Calm, Slow Editorial Glide)                 */
+/* -------------------------------------------------------------------------- */
+
+@keyframes mth-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-mth-marquee {
+  display: flex;
+  width: max-content;
+  animation: mth-marquee 80s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-mth-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle Hero Architectural Ken Burns Zoom */
+@keyframes mth-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.5%, -0.3%, 0);
+  }
+}
+
+.animate-mth-kenburns {
+  animation: mth-kenburns 14s ease-out forwards;
+  will-change: transform;
+}
+
+/* Architectural Slow Emblem Rotation */
+@keyframes mth-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mth-spin-slow {
+  animation: mth-spin-slow 28s linear infinite;
+  will-change: transform;
+}
+
+/* Gentle Vertical Float for Crest Accents */
+@keyframes mth-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-mth-float {
+  animation: mth-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scroll-Triggered Architectural Heading Reveal (Vastcon-Inspired Glide)     */
+/* -------------------------------------------------------------------------- */
+
+@keyframes mth-editorial-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) skewY(1.6deg);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewY(0deg);
+    filter: blur(0px);
+  }
+}
+
+.bubble-heading-hidden {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) skewY(1.6deg);
+  will-change: transform, opacity, filter;
+}
+
+.bubble-heading-visible {
+  animation: mth-editorial-reveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animated Spotlight Hover Glow Effect                                       */
+/* Enabled only on fine-pointer hover devices and respects reduced motion.    */
+/* -------------------------------------------------------------------------- */
+
+.spotlight-card {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.spotlight-glow-bg,
+.spotlight-glow-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 42px -20px rgba(24, 43, 82, 0.16);
+  }
+
+  .spotlight-card:hover .spotlight-glow-bg,
+  .spotlight-card:hover .spotlight-glow-border {
+    opacity: var(--spot-opacity, 1);
+  }
+
+  .spotlight-glow-bg {
+    background: radial-gradient(
+      440px circle at var(--spot-x) var(--spot-y),
+      var(--spot-color, rgba(198, 164, 73, 0.14)),
+      transparent 65%
+    );
+  }
+
+  .spotlight-glow-border {
+    padding: 1px;
+    background: radial-gradient(
+      280px circle at var(--spot-x) var(--spot-y),
+      var(--spot-border-color, rgba(198, 164, 73, 0.85)),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-card:active {
+    border-color: rgba(198, 164, 73, 0.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mth-marquee,
+  .animate-mth-kenburns,
+  .animate-mth-spin-slow,
+  .animate-mth-float,
+  .bubble-heading-visible {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .bubble-heading-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .spotlight-card,
+  .spotlight-glow-bg,
+  .spotlight-glow-border {
+    transition: none !important;
+    transform: none !important;
+  }
+  .spotlight-glow-bg,
+  .spotlight-glow-border {
+    display: none;
+  }
+}

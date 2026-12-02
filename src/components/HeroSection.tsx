@@ -1,0 +1,385 @@
+import {useEffect, useMemo, useState} from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Phone,
+  MessageCircle,
+  MapPin,
+} from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
+import type {LangCode, SiteData} from '../types/site';
+import {t, UI_LABELS} from '../lib/i18n';
+import {buildWhatsAppUrl} from '../lib/whatsapp';
+import {ArchitecturalMarquee, BubbleHeading} from './MotionPrimitives';
+
+interface HeroSectionProps {
+  siteData: SiteData;
+  lang: LangCode;
+  onNavigate: (path: string) => void;
+}
+
+const HERO_EASE = [0.16, 1, 0.3, 1] as const;
+
+export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
+  const {homepage, company, contact, settings, services} = siteData;
+  const labels = UI_LABELS[lang];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const whatsappUrl = buildWhatsAppUrl(
+    contact.whatsappNumber,
+    contact.whatsappDefaultMessage,
+    lang,
+  );
+
+  const slides = useMemo(() => {
+    const heroRawHeadline = t(homepage.heroHeadline, lang).trim();
+    const ampSplitIdx = heroRawHeadline.indexOf('&');
+    let heroPrefix = heroRawHeadline;
+    let heroItalic = '';
+    if (ampSplitIdx !== -1 && ampSplitIdx < heroRawHeadline.length - 2) {
+      heroPrefix = heroRawHeadline.slice(0, ampSplitIdx + 1).trim();
+      heroItalic = heroRawHeadline.slice(ampSplitIdx + 1).trim();
+    } else {
+      const words = heroRawHeadline.split(/\s+/);
+      if (words.length >= 4) {
+        heroPrefix = words.slice(0, -2).join(' ');
+        heroItalic = words.slice(-2).join(' ');
+      }
+    }
+
+    const steelService = services.find((s) => s.id === 'steel-structure-erection');
+    const infraService = services.find((s) => s.id === 'building-construction');
+
+    return [
+      {
+        id: 'slide-primary',
+        indexLabel: '01',
+        kicker: t(company.name, lang),
+        headlinePrefix: heroPrefix,
+        headlineItalic: heroItalic,
+        subheadline: t(homepage.heroSubheadline, lang),
+        image: homepage.heroBackgroundImage || '/images/hero/hero-construction.jpg',
+      },
+      {
+        id: 'slide-steel',
+        indexLabel: '02',
+        kicker:
+          lang === 'bn'
+            ? 'ইস্পাত কাঠামো ও ইন্ডাস্ট্রিয়াল ইরেকশন'
+            : 'Structural Steel & Industrial Erection',
+        headlinePrefix: heroPrefix,
+        headlineItalic: heroItalic,
+        subheadline: steelService
+          ? t(steelService.shortDescription, lang)
+          : t(homepage.heroSubheadline, lang),
+        image:
+          steelService?.image || '/images/projects/illustrative-steel-erection.jpg',
+      },
+      {
+        id: 'slide-civil',
+        indexLabel: '03',
+        kicker:
+          lang === 'bn'
+            ? 'ভবন নির্মাণ ও সিভিল অবকাঠামো'
+            : 'Civil Construction & Infrastructure',
+        headlinePrefix: heroPrefix,
+        headlineItalic: heroItalic,
+        subheadline: infraService
+          ? t(infraService.shortDescription, lang)
+          : t(homepage.heroSubheadline, lang),
+        image:
+          homepage.aboutImage ||
+          infraService?.image ||
+          '/images/hero/about-engineering.jpg',
+      },
+    ];
+  }, [company.name, homepage, lang, services]);
+
+  // Cycle only the right-side showcase photography gently when not hovered; keep primary headline fixed
+  useEffect(() => {
+    if (paused || slides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 6800);
+    return () => window.clearInterval(timer);
+  }, [paused, slides.length]);
+
+  const primaryHeadingSlide = slides[0];
+  const currentSlide = slides[activeSlide] || slides[0];
+
+  const handleNav = (e: React.MouseEvent, link: string) => {
+    if (link.startsWith('/')) {
+      e.preventDefault();
+      onNavigate(link);
+    }
+  };
+
+  const goPrev = () => {
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goNext = () => {
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const marqueeTopics =
+    lang === 'bn'
+      ? [
+          'ভবন নির্মাণ',
+          'স্টিল স্ট্রাকচার ও ইরেকশন',
+          'ইন্ডাস্ট্রিয়াল কনস্ট্রাকশন',
+          'সিভিল ইঞ্জিনিয়ারিং কনসালটেন্সি',
+          'সড়ক ও অবকাঠামো উন্নয়ন',
+          'আনোয়ারা, চট্টগ্রাম',
+        ]
+      : [
+          'Building Construction',
+          'Structural Steel & Erection',
+          'Industrial Construction',
+          'Civil Engineering Consultancy',
+          'Road & Infrastructure',
+          'Anowara, Chattogram',
+        ];
+
+  return (
+    <>
+      {/* Bright, Airy Architectural Hero inspired by Vastcon Home 5 in Lightened MTH Palette */}
+      <section
+        className="relative overflow-hidden border-b border-[#182B52]/10 bg-gradient-to-br from-[#F7F9FC] via-white to-[#EEF2F8] text-[#182B52]"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {/* Subtle Architectural Blueprint Grid */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.45]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(24,43,82,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,43,82,0.035) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-10 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Crisp Editorial Content Column (Static Anchor Headline) */}
+            <div className="lg:col-span-6">
+              <motion.div
+                initial={{opacity: 0, y: 18}}
+                animate={{opacity: 1, y: 0}}
+                transition={{duration: 0.65, ease: HERO_EASE}}
+              >
+                <div className="inline-flex items-center gap-3 border-b border-[#C6A449]/70 pb-2">
+                  <span className="font-mono text-xs font-bold tabular-nums text-[#C6A449]">
+                    01
+                  </span>
+                  <span className="h-3 w-px bg-[#182B52]/20" aria-hidden="true" />
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#182B52]/80">
+                    {primaryHeadingSlide.kicker}
+                  </span>
+                  {company.establishmentYear.trim() !== '' && (
+                    <span className="font-mono text-xs text-[#525B68]">
+                      · {labels.establishedPrefix} {company.establishmentYear}
+                    </span>
+                  )}
+                </div>
+
+                {/* Fixed First Hero Heading with Vastcon-Style Architectural Reveal */}
+                <BubbleHeading
+                  as="h1"
+                  className="mt-5 font-display text-[clamp(2.2rem,4.1vw,3.7rem)] font-extrabold leading-[1.09] tracking-[-0.02em] text-[#182B52] text-balance"
+                >
+                  <span>{primaryHeadingSlide.headlinePrefix} </span>
+                  <span className="block font-serif text-[1.12em] font-semibold italic tracking-normal text-[#B08F36]">
+                    {primaryHeadingSlide.headlineItalic}
+                  </span>
+                </BubbleHeading>
+
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5568] sm:text-lg">
+                  {primaryHeadingSlide.subheadline}
+                </p>
+              </motion.div>
+
+              {/* Hero Actions */}
+              <motion.div
+                initial={{opacity: 0, y: 16}}
+                animate={{opacity: 1, y: 0}}
+                transition={{duration: 0.6, delay: 0.14, ease: HERO_EASE}}
+                className="mt-8 flex flex-wrap items-center gap-3.5"
+              >
+                <a
+                  href={homepage.heroPrimaryCtaLink}
+                  onClick={(e) => handleNav(e, homepage.heroPrimaryCtaLink)}
+                  className="group inline-flex items-center gap-2.5 bg-[#182B52] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:bg-[#C6A449] hover:text-[#182B52] hover:-translate-y-0.5"
+                >
+                  <span>{t(homepage.heroPrimaryCtaText, lang)}</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={homepage.heroSecondaryCtaLink}
+                  onClick={(e) => handleNav(e, homepage.heroSecondaryCtaLink)}
+                  className="inline-flex items-center gap-2 border border-[#182B52]/25 bg-white px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#182B52] transition-all duration-200 hover:border-[#C6A449] hover:bg-[#F7F9FC]"
+                >
+                  <span>{t(homepage.heroSecondaryCtaText, lang)}</span>
+                </a>
+
+                {contact.whatsappNumber.trim() !== '' && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-[#25D366]/50 bg-[#25D366]/10 px-5 py-4 text-xs font-bold uppercase tracking-wider text-[#167A3D] transition-all duration-200 hover:bg-[#25D366] hover:text-white hover:-translate-y-0.5"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>{labels.whatsappUs}</span>
+                  </a>
+                )}
+              </motion.div>
+
+              {/* Direct Verified Quick Strip */}
+              <div className="mt-9 grid grid-cols-1 gap-4 border-t border-[#182B52]/10 pt-6 sm:grid-cols-2">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A449]" aria-hidden="true" />
+                  <div className="text-xs leading-relaxed text-[#4A5568]">
+                    <span className="block font-semibold text-[#182B52]">
+                      Anowara, Chattogram
+                    </span>
+                    <span>China Economic Zone, Tunnel Road, Boirag-4376</span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A449]" aria-hidden="true" />
+                  <div className="text-xs leading-relaxed text-[#4A5568]">
+                    <span className="block font-semibold text-[#182B52]">
+                      {labels.officePhoneLabel} &amp; {labels.chairmanPhoneLabel}
+                    </span>
+                    <span className="tabular-nums">
+                      {contact.officePhone} · {contact.chairmanPhone}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide Progress Indicator & Controls */}
+              <div className="mt-7 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  {slides.map((slide, idx) => {
+                    const isCurrent = idx === activeSlide;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`View slide ${idx + 1}`}
+                        className="group flex items-center gap-2 py-1 focus:outline-none"
+                      >
+                        <span
+                          className={`font-mono text-xs font-bold tabular-nums transition-colors ${
+                            isCurrent ? 'text-[#182B52]' : 'text-[#525B68]/60 group-hover:text-[#182B52]'
+                          }`}
+                        >
+                          {slide.indexLabel}
+                        </span>
+                        <span
+                          className={`h-[2.5px] transition-all duration-300 ${
+                            isCurrent ? 'w-11 bg-[#C6A449]' : 'w-5 bg-[#182B52]/20 group-hover:bg-[#182B52]/45'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous hero slide"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#182B52]/20 bg-white text-[#182B52] transition-colors hover:border-[#182B52] hover:bg-[#182B52] hover:text-white"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next hero slide"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#182B52]/20 bg-white text-[#182B52] transition-colors hover:border-[#182B52] hover:bg-[#182B52] hover:text-white"
+                  >
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Dynamic Photography Stage + Prominent Floating MTH Logo Crest */}
+            <motion.div
+              initial={{opacity: 0, scale: 0.97}}
+              animate={{opacity: 1, scale: 1}}
+              transition={{duration: 0.75, delay: 0.15, ease: HERO_EASE}}
+              className="relative lg:col-span-6"
+            >
+              {/* Rotating Outer Geometric Gold Frame Seal */}
+              <div className="relative border border-[#C6A449]/45 bg-white p-2.5 shadow-2xl">
+                <span className="pointer-events-none absolute -top-1.5 -left-1.5 z-20 h-6 w-6 border-t-2 border-l-2 border-[#C6A449]" />
+                <span className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-20 h-6 w-6 border-r-2 border-b-2 border-[#C6A449]" />
+
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#EEF2F8] sm:aspect-[16/11] lg:h-[490px] lg:aspect-auto">
+                  <AnimatePresence mode="sync">
+                    <motion.img
+                      key={currentSlide.id}
+                      src={currentSlide.image}
+                      alt={currentSlide.headlinePrefix}
+                      initial={{opacity: 0}}
+                      animate={{opacity: 1}}
+                      exit={{opacity: 0}}
+                      transition={{duration: 0.85, ease: 'easeInOut'}}
+                      className="animate-mth-kenburns absolute inset-0 h-full w-full object-cover"
+                    />
+                  </AnimatePresence>
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182B52]/40 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                {/* Floating Prominent MTH Logo Crest Badge */}
+                <div className="animate-mth-float mt-4 flex items-center gap-4 border border-[#C6A449]/50 bg-white/95 p-3.5 shadow-xl backdrop-blur-md sm:absolute sm:-bottom-7 sm:left-6 sm:z-20 sm:mt-0">
+                  <div className="relative flex h-20 w-20 shrink-0 items-center justify-center border border-[#C6A449]/40 bg-white p-1">
+                    <img
+                      src={settings.logoUrl || '/assets/aistudio/MTH_Logo_005f69c5.jpg'}
+                      alt={`${t(company.name, lang)} official crest`}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="pr-2">
+                    <p className="font-display text-sm font-extrabold text-[#182B52]">
+                      {t(company.name, lang)}
+                    </p>
+                    <p className="mt-0.5 font-serif text-xs italic font-semibold text-[#B08F36]">
+                      {t(siteData.chairman.name, lang)} · {t(siteData.chairman.designation, lang)}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/about')}
+                      className="mt-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#182B52] underline decoration-[#C6A449] underline-offset-4 hover:text-[#C6A449]"
+                    >
+                      {labels.navAbout} →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Calm, Slow-Gliding Architectural Marquee Band (No Slogan) */}
+      <ArchitecturalMarquee items={marqueeTopics} tone="light" />
+    </>
+  );
+}
