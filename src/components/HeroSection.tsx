@@ -10,7 +10,7 @@ import {AnimatePresence, motion} from 'motion/react';
 import type {LangCode, SiteData} from '../types/site';
 import {t, UI_LABELS} from '../lib/i18n';
 import {buildWhatsAppUrl} from '../lib/whatsapp';
-import {ArchitecturalMarquee, BubbleHeading} from './MotionPrimitives';
+import {ArchitecturalMarquee} from './MotionPrimitives';
 
 interface HeroSectionProps {
   siteData: SiteData;
@@ -20,10 +20,77 @@ interface HeroSectionProps {
 
 const HERO_EASE = [0.16, 1, 0.3, 1] as const;
 
+const VISION_HEADLINES = {
+  en: [
+    {
+      prefix: 'We Deliver excellence through',
+      italic: 'quality construction.',
+    },
+    {
+      prefix: 'We Ensure safety, reliability, and',
+      italic: 'professional execution.',
+    },
+    {
+      prefix: 'We Adopt modern engineering',
+      italic: 'solutions and technology.',
+    },
+    {
+      prefix: 'We Build long-term relationships with',
+      italic: 'clients and partners.',
+    },
+    {
+      prefix: 'We Contribute to sustainable',
+      italic: 'industrial development.',
+    },
+  ],
+  bn: [
+    {
+      prefix: 'আমরা মানসম্মত নির্মাণের মাধ্যমে',
+      italic: 'উৎকর্ষতা প্রদান করি।',
+    },
+    {
+      prefix: 'আমরা নিরাপত্তা, নির্ভরযোগ্যতা ও',
+      italic: 'পেশাদার বাস্তবায়ন নিশ্চিত করি।',
+    },
+    {
+      prefix: 'আমরা আধুনিক প্রকৌশল সমাধান ও',
+      italic: 'প্রযুক্তি গ্রহণ করি।',
+    },
+    {
+      prefix: 'আমরা ক্লায়েন্ট ও অংশীদারদের সাথে',
+      italic: 'দীর্ঘমেয়াদি সম্পর্ক গড়ে তুলি।',
+    },
+    {
+      prefix: 'আমরা টেকসই শিল্প উন্নয়নে',
+      italic: 'গুরুত্বপূর্ণ অবদান রাখি।',
+    },
+  ],
+} as const;
+
+function splitHeadlineLine(line: string): {prefix: string; italic: string} {
+  const clean = line.replace(/^[✓•\-\s]+/, '').trim();
+  const ampIdx = clean.indexOf('&');
+  if (ampIdx !== -1 && ampIdx < clean.length - 2) {
+    return {
+      prefix: clean.slice(0, ampIdx + 1).trim(),
+      italic: clean.slice(ampIdx + 1).trim(),
+    };
+  }
+  const words = clean.split(/\s+/);
+  if (words.length >= 4) {
+    return {
+      prefix: words.slice(0, -2).join(' '),
+      italic: words.slice(-2).join(' '),
+    };
+  }
+  return {prefix: clean, italic: ''};
+}
+
 export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
   const {homepage, company, contact, settings, services} = siteData;
   const labels = UI_LABELS[lang];
   const [activeSlide, setActiveSlide] = useState(0);
+  const [activeHeadlineIdx, setActiveHeadlineIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
   const whatsappUrl = buildWhatsAppUrl(
@@ -32,32 +99,53 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
     lang,
   );
 
-  const slides = useMemo(() => {
-    const heroRawHeadline = t(homepage.heroHeadline, lang).trim();
-    const ampSplitIdx = heroRawHeadline.indexOf('&');
-    let heroPrefix = heroRawHeadline;
-    let heroItalic = '';
-    if (ampSplitIdx !== -1 && ampSplitIdx < heroRawHeadline.length - 2) {
-      heroPrefix = heroRawHeadline.slice(0, ampSplitIdx + 1).trim();
-      heroItalic = heroRawHeadline.slice(ampSplitIdx + 1).trim();
-    } else {
-      const words = heroRawHeadline.split(/\s+/);
-      if (words.length >= 4) {
-        heroPrefix = words.slice(0, -2).join(' ');
-        heroItalic = words.slice(-2).join(' ');
+  const headlineItems = useMemo(() => {
+    const raw = t(homepage.heroHeadline, lang).trim();
+    if (raw.includes('\n')) {
+      const customLines = raw
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+      if (customLines.length > 0) {
+        return customLines.map(splitHeadlineLine);
       }
     }
 
-    const steelService = services.find((s) => s.id === 'steel-structure-erection');
-    const infraService = services.find((s) => s.id === 'building-construction');
+    const isDefaultOrLegacy =
+      !raw ||
+      raw.toLowerCase().includes('engineered steel frames') ||
+      raw.toLowerCase().includes('deliver excellence through quality construction') ||
+      raw.includes('নিরাপদ প্রকৌশল ও নির্ভুল স্টীল স্ট্রাকচার') ||
+      raw.includes('মানসম্মত নির্মাণের মাধ্যমে');
+
+    if (isDefaultOrLegacy) {
+      return [...VISION_HEADLINES[lang]];
+    }
+
+    return [splitHeadlineLine(raw)];
+  }, [homepage.heroHeadline, lang]);
+
+  // Rotate Vision headline statements smoothly every 5 seconds
+  useEffect(() => {
+    if (headlineItems.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveHeadlineIdx((prev) => (prev + 1) % headlineItems.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [headlineItems.length]);
+
+  const safeHeadlineIdx = activeHeadlineIdx % headlineItems.length;
+  const currentHeadline = headlineItems[safeHeadlineIdx] || headlineItems[0];
+
+  const slides = useMemo(() => {
+    const steelService = services.find((s) => s.id === 'steel-structure-work');
+    const infraService = services.find((s) => s.id === 'civil-work');
 
     return [
       {
         id: 'slide-primary',
         indexLabel: '01',
         kicker: t(company.name, lang),
-        headlinePrefix: heroPrefix,
-        headlineItalic: heroItalic,
         subheadline: t(homepage.heroSubheadline, lang),
         image: homepage.heroBackgroundImage || '/images/hero/hero-construction.jpg',
       },
@@ -67,36 +155,31 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
         kicker:
           lang === 'bn'
             ? 'ইস্পাত কাঠামো ও ইন্ডাস্ট্রিয়াল ইরেকশন'
-            : 'Structural Steel & Industrial Erection',
-        headlinePrefix: heroPrefix,
-        headlineItalic: heroItalic,
+            : 'Structural Steel & Power Facilities',
         subheadline: steelService
           ? t(steelService.shortDescription, lang)
           : t(homepage.heroSubheadline, lang),
-        image:
-          steelService?.image || '/images/projects/illustrative-steel-erection.jpg',
+        image: '/images/projects/umpl-1.jpg',
       },
       {
         id: 'slide-civil',
         indexLabel: '03',
         kicker:
           lang === 'bn'
-            ? 'ভবন নির্মাণ ও সিভিল অবকাঠামো'
-            : 'Civil Construction & Infrastructure',
-        headlinePrefix: heroPrefix,
-        headlineItalic: heroItalic,
+            ? 'পাইলিং, আরসিসি ও মেগা অবকাঠামো'
+            : 'Heavy Piling, RCC & Mega Infrastructure',
         subheadline: infraService
           ? t(infraService.shortDescription, lang)
           : t(homepage.heroSubheadline, lang),
         image:
           homepage.aboutImage ||
           infraService?.image ||
-          '/images/hero/about-engineering.jpg',
+          '/images/projects/uanpl-site-work.jpg',
       },
     ];
   }, [company.name, homepage, lang, services]);
 
-  // Cycle only the right-side showcase photography gently when not hovered; keep primary headline fixed
+  // Cycle the right-side showcase photography gently when not hovered
   useEffect(() => {
     if (paused || slides.length <= 1) return;
     const timer = window.setInterval(() => {
@@ -126,19 +209,23 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
   const marqueeTopics =
     lang === 'bn'
       ? [
-          'ভবন নির্মাণ',
-          'স্টিল স্ট্রাকচার ও ইরেকশন',
-          'ইন্ডাস্ট্রিয়াল কনস্ট্রাকশন',
-          'সিভিল ইঞ্জিনিয়ারিং কনসালটেন্সি',
-          'সড়ক ও অবকাঠামো উন্নয়ন',
+          'সিভিল ওয়ার্ক ও পাইলিং',
+          'স্টিল স্ট্রাকচার ইরেকশন',
+          'এক্সটেরিয়র ও ইন্টেরিয়র',
+          'পাইপলাইন ও প্লাম্বিং',
+          'পাম্প ইনস্টলেশন',
+          'ইলেকট্রিক্যাল ও HVAC',
+          'সড়ক ও কালভার্ট নির্মাণ',
           'আনোয়ারা, চট্টগ্রাম',
         ]
       : [
-          'Building Construction',
-          'Structural Steel & Erection',
-          'Industrial Construction',
-          'Civil Engineering Consultancy',
-          'Road & Infrastructure',
+          'Civil Work & Piling',
+          'Steel Structure Work',
+          'Exterior & Interior Work',
+          'Pipe Line & Plumbing',
+          'Pump Installation',
+          'Electrical & HVAC System',
+          'Road & Culvert Construction',
           'Anowara, Chattogram',
         ];
 
@@ -163,7 +250,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
 
         <div className="relative mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-10 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Crisp Editorial Content Column (Static Anchor Headline) */}
+            {/* Left Crisp Editorial Content Column (5-second rotating Vision Statements) */}
             <div className="lg:col-span-6">
               <motion.div
                 initial={{opacity: 0, y: 18}}
@@ -172,7 +259,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
               >
                 <div className="inline-flex items-center gap-3 border-b border-[#C6A449]/70 pb-2">
                   <span className="font-mono text-xs font-bold tabular-nums text-[#C6A449]">
-                    01
+                    {String(safeHeadlineIdx + 1).padStart(2, '0')}
                   </span>
                   <span className="h-3 w-px bg-[#182B52]/20" aria-hidden="true" />
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#182B52]/80">
@@ -185,18 +272,28 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                   )}
                 </div>
 
-                {/* Fixed First Hero Heading with Vastcon-Style Architectural Reveal */}
-                <BubbleHeading
-                  as="h1"
-                  className="mt-5 font-display text-[clamp(2.2rem,4.1vw,3.7rem)] font-extrabold leading-[1.09] tracking-[-0.02em] text-[#182B52] text-balance"
-                >
-                  <span>{primaryHeadingSlide.headlinePrefix} </span>
-                  <span className="block font-serif text-[1.12em] font-semibold italic tracking-normal text-[#B08F36]">
-                    {primaryHeadingSlide.headlineItalic}
-                  </span>
-                </BubbleHeading>
+                {/* Rotating Hero Vision Headline (changes every 5 seconds with gentle motion) */}
+                <div className="mt-5 flex min-h-[120px] items-center sm:min-h-[136px] lg:min-h-[152px]">
+                  <AnimatePresence mode="wait">
+                    <motion.h1
+                      key={`${lang}-${safeHeadlineIdx}-${currentHeadline.prefix}`}
+                      initial={{opacity: 0, y: 14}}
+                      animate={{opacity: 1, y: 0}}
+                      exit={{opacity: 0, y: -12}}
+                      transition={{duration: 0.52, ease: HERO_EASE}}
+                      className="font-display text-[clamp(1.85rem,3.35vw,2.95rem)] font-extrabold leading-[1.14] tracking-[-0.02em] text-[#182B52] text-balance"
+                    >
+                      <span>{currentHeadline.prefix} </span>
+                      {currentHeadline.italic && (
+                        <span className="block font-serif text-[1.12em] font-semibold italic tracking-normal text-[#B08F36]">
+                          {currentHeadline.italic}
+                        </span>
+                      )}
+                    </motion.h1>
+                  </AnimatePresence>
+                </div>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5568] sm:text-lg">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4A5568] sm:text-lg">
                   {primaryHeadingSlide.subheadline}
                 </p>
               </motion.div>
@@ -333,7 +430,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                     <motion.img
                       key={currentSlide.id}
                       src={currentSlide.image}
-                      alt={currentSlide.headlinePrefix}
+                      alt={currentSlide.kicker || t(company.name, lang)}
                       initial={{opacity: 0}}
                       animate={{opacity: 1}}
                       exit={{opacity: 0}}

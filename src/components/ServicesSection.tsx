@@ -120,7 +120,11 @@ export function ServicesSection({
             exit={{opacity: 0, y: -12}}
             transition={{duration: 0.38, ease: [0.16, 1, 0.3, 1]}}
           >
-            <StaggerGrid className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerGrid
+              className={`mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 ${
+                expandedGrid ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+              }`}
+            >
               {displayedServices.map((service) => {
                 const indexNumber =
                   published.findIndex((item) => item.id === service.id) + 1;

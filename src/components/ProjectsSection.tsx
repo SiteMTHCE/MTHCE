@@ -71,11 +71,13 @@ export function ProjectsSection({
           </div>
         </RevealBlock>
 
-        {/* Transparent Notice for Illustrative Stock Construction Imagery */}
-        <RevealBlock delay={0.08} className="mt-7 flex items-start gap-3 border border-[#C6A449]/40 bg-[#F6F8FB] px-5 py-3.5 text-xs leading-relaxed text-[#222831] sm:text-sm">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A449]" aria-hidden="true" />
-          <p>{t(siteData.homepage.projectsIllustrativeNotice, lang)}</p>
-        </RevealBlock>
+        {/* Transparent Notice when any published project uses stock illustrative imagery */}
+        {publishedProjects.some((p) => p.isIllustrative) && (
+          <RevealBlock delay={0.08} className="mt-7 flex items-start gap-3 border border-[#C6A449]/40 bg-[#F6F8FB] px-5 py-3.5 text-xs leading-relaxed text-[#222831] sm:text-sm">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A449]" aria-hidden="true" />
+            <p>{t(siteData.homepage.projectsIllustrativeNotice, lang)}</p>
+          </RevealBlock>
+        )}
 
         {/* Interactive Category Filter Tabs */}
         <div
@@ -133,7 +135,7 @@ export function ProjectsSection({
         </div>
 
         {/* Animated Project Gallery Grid */}
-        <motion.div layout className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <motion.div layout className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
               <motion.div

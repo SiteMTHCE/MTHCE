@@ -166,6 +166,105 @@ export function AboutPage({siteData, lang}: {siteData: SiteData; lang: LangCode}
       {/* Embedded Chairman Profile inside About Us */}
       <ChairmanSection siteData={siteData} lang={lang} />
 
+      {/* Company Organogram (From Official Company Profile) */}
+      <section className="border-b border-[#182B52]/10 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <RevealBlock className="text-center">
+            <div className="inline-flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#C6A449]" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B08F36]">
+                {lang === 'bn' ? 'প্রাতিষ্ঠানিক কাঠামো' : 'Organization Structure'}
+              </p>
+              <span className="h-[2px] w-8 bg-[#C6A449]" aria-hidden="true" />
+            </div>
+            <BubbleHeading
+              as="h2"
+              className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#182B52] sm:text-4xl"
+            >
+              {lang === 'bn' ? 'কোম্পানি অর্গানোগ্রাম ও' : 'Company Organogram &'}{' '}
+              <span className="font-serif italic font-semibold text-[#B08F36]">
+                {lang === 'bn' ? 'প্রকৌশল দল' : 'Engineering Teams'}
+              </span>
+            </BubbleHeading>
+          </RevealBlock>
+
+          {/* Chairman Apex Node */}
+          <div className="mt-10 flex justify-center">
+            <div className="border-2 border-[#C6A449] bg-[#182B52] px-8 py-4 text-center text-white shadow-md">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C6A449]">
+                {t(siteData.chairman.designation, lang)}
+              </p>
+              <p className="mt-1 font-display text-lg font-extrabold">
+                {t(siteData.chairman.name, lang)}
+              </p>
+            </div>
+          </div>
+
+          <div className="mx-auto h-6 w-px bg-[#C6A449]" aria-hidden="true" />
+
+          {/* 3 Engineering Divisions */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[
+              {
+                head:
+                  lang === 'bn'
+                    ? 'ম্যানেজিং ডিরেক্টর (সিভিল)'
+                    : 'Managing Director (Civil)',
+                roles:
+                  lang === 'bn'
+                    ? ['প্রজেক্ট ইঞ্জিনিয়ার', 'সার্ভেয়ার', 'সাইট ইঞ্জিনিয়ার', 'সাইট সুপারভাইজার']
+                    : ['Project Engineer', 'Surveyor', 'Site Engineer', 'Site Supervisor'],
+              },
+              {
+                head:
+                  lang === 'bn'
+                    ? 'ম্যানেজিং ডিরেক্টর (মেকানিক্যাল)'
+                    : 'Managing Director (Mechanical)',
+                roles:
+                  lang === 'bn'
+                    ? ['প্রজেক্ট ইঞ্জিনিয়ার', 'সার্ভেয়ার', 'সাইট ইঞ্জিনিয়ার', 'সাইট সুপারভাইজার']
+                    : ['Project Engineer', 'Surveyor', 'Site Engineer', 'Site Supervisor'],
+              },
+              {
+                head:
+                  lang === 'bn'
+                    ? 'ম্যানেজিং ডিরেক্টর (ইলেকট্রিক্যাল)'
+                    : 'Managing Director (Electrical)',
+                roles:
+                  lang === 'bn'
+                    ? ['প্রজেক্ট ইঞ্জিনিয়ার', 'সাইট ইঞ্জিনিয়ার', 'ইলেকট্রিশিয়ান']
+                    : ['Project Engineer', 'Site Engineer', 'Electrician'],
+              },
+            ].map((division, idx) => (
+              <SpotlightCard
+                key={division.head}
+                className="border border-[#182B52]/15 bg-[#F6F8FB] p-6"
+              >
+                <div className="border-b border-[#C6A449]/40 pb-3">
+                  <span className="font-mono text-[11px] font-bold text-[#B08F36]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-1 font-display text-base font-extrabold text-[#182B52]">
+                    {division.head}
+                  </h3>
+                </div>
+                <ul className="mt-4 space-y-2.5">
+                  {division.roles.map((role) => (
+                    <li
+                      key={role}
+                      className="flex items-center gap-2.5 border border-[#182B52]/10 bg-white px-4 py-2.5 text-sm font-semibold text-[#222831]"
+                    >
+                      <span className="h-2 w-2 shrink-0 bg-[#C6A449]" aria-hidden="true" />
+                      <span>{role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <WhyChooseSection siteData={siteData} lang={lang} />
       <WorkProcessSection siteData={siteData} lang={lang} />
     </>
