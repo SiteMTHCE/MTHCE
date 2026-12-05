@@ -7,12 +7,17 @@ export interface GitHubConfig {
   branch: string;
 }
 
+const DEFAULT_GITHUB_OWNER = 'SiteMTHCE';
+const DEFAULT_GITHUB_REPO = 'MTHCE';
+const DEFAULT_GITHUB_BRANCH = 'main';
+
 export function getGitHubConfig(env: Env): GitHubConfig | null {
   const token = env.GITHUB_TOKEN?.trim();
-  const owner = env.GITHUB_OWNER?.trim();
-  const repo = env.GITHUB_REPO?.trim();
-  const branch = env.GITHUB_BRANCH?.trim() || 'main';
-  if (!token || !owner || !repo) return null;
+  const rawOwner = env.GITHUB_OWNER?.trim();
+  const owner = rawOwner && !/\s/.test(rawOwner) ? rawOwner : DEFAULT_GITHUB_OWNER;
+  const repo = env.GITHUB_REPO?.trim() || DEFAULT_GITHUB_REPO;
+  const branch = env.GITHUB_BRANCH?.trim() || DEFAULT_GITHUB_BRANCH;
+  if (!token) return null;
   return {token, owner, repo, branch};
 }
 
