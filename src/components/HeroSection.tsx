@@ -266,7 +266,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                     {primaryHeadingSlide.kicker}
                   </span>
                   {company.establishmentYear.trim() !== '' && (
-                    <span className="font-mono text-xs text-[#525B68]">
+                    <span className="hidden font-mono text-xs text-[#525B68] sm:inline">
                       · {labels.establishedPrefix} {company.establishmentYear}
                     </span>
                   )}

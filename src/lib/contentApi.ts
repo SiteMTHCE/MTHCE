@@ -1,7 +1,63 @@
 import type {SiteData} from '../types/site';
 import defaultSiteData from '../../content/site-data.json';
 
-export const DEFAULT_SITE_DATA = defaultSiteData as SiteData;
+const RAW_DEFAULT_SITE_DATA = defaultSiteData as SiteData;
+
+export function normalizeSiteData(raw: SiteData): SiteData {
+  const fallback = RAW_DEFAULT_SITE_DATA;
+  return {
+    ...fallback,
+    ...raw,
+    homepage: {
+      ...fallback.homepage,
+      ...raw.homepage,
+      ongoingProjectsSectionTitle:
+        raw.homepage?.ongoingProjectsSectionTitle ||
+        fallback.homepage.ongoingProjectsSectionTitle || {
+          en: 'Running & Ongoing Projects',
+          bn: 'চলমান ও অনগোয়িং প্রকল্পসমূহ',
+        },
+      ongoingProjectsSectionSubtitle:
+        raw.homepage?.ongoingProjectsSectionSubtitle ||
+        fallback.homepage.ongoingProjectsSectionSubtitle || {
+          en: 'Active civil, structural steel, mechanical, and infrastructure contracts currently under site execution.',
+          bn: 'বর্তমানে মাঠে চলমান সিভিল, স্টিল স্ট্রাকচার, মেকানিক্যাল এবং অবকাঠামো প্রকল্পসমূহ।',
+        },
+      clientReviewsTitle:
+        raw.homepage?.clientReviewsTitle ||
+        fallback.homepage.clientReviewsTitle || {
+          en: 'Our Reputed Client Reviews',
+          bn: 'আমাদের সম্মানিত ক্লায়েন্টদের মতামত',
+        },
+      clientReviewsSubtitle:
+        raw.homepage?.clientReviewsSubtitle ||
+        fallback.homepage.clientReviewsSubtitle || {
+          en: 'Endorsements and feedback from industrial leaders, power plant operators, and infrastructure partners across Bangladesh.',
+          bn: 'দেশের শীর্ষস্থানীয় শিল্প প্রতিষ্ঠান, বিদ্যুৎকেন্দ্র ও অবকাঠামো অংশীদারদের মূল্যবান মতামত।',
+        },
+      sectionVisibility: {
+        ...fallback.homepage.sectionVisibility,
+        ...(raw.homepage?.sectionVisibility || {}),
+        clientReviews: raw.homepage?.sectionVisibility?.clientReviews ?? true,
+      },
+    },
+    managingDirectors:
+      Array.isArray(raw.managingDirectors) && raw.managingDirectors.length > 0
+        ? raw.managingDirectors
+        : fallback.managingDirectors || [],
+    clientReviews: Array.isArray(raw.clientReviews)
+      ? raw.clientReviews
+      : fallback.clientReviews || [],
+    projects: Array.isArray(raw.projects)
+      ? raw.projects.map((p) => ({
+          ...p,
+          status: p.status === 'ongoing' ? 'ongoing' : 'completed',
+        }))
+      : fallback.projects,
+  };
+}
+
+export const DEFAULT_SITE_DATA = normalizeSiteData(RAW_DEFAULT_SITE_DATA);
 
 export interface ContentFetchResult {
   data: SiteData;
@@ -17,7 +73,7 @@ export async function fetchSiteContent(): Promise<ContentFetchResult> {
         const json = (await res.json()) as {source?: 'github' | 'bundled'; data?: SiteData};
         if (json.data) {
           return {
-            data: json.data,
+            data: normalizeSiteData(json.data),
             source: json.source || 'github',
           };
         }
@@ -33,14 +89,14 @@ export async function fetchSiteContent(): Promise<ContentFetchResult> {
       const staticType = staticRes.headers.get('content-type') || '';
       if (staticType.includes('application/json')) {
         const parsed = (await staticRes.json()) as SiteData;
-        return {data: parsed, source: 'bundled'};
+        return {data: normalizeSiteData(parsed), source: 'bundled'};
       }
     }
   } catch {
     // Fallback to embedded initial schema
   }
 
-  return {data: DEFAULT_SITE_DATA, source: 'fallback'};
+  return {data: normalizeSiteData(DEFAULT_SITE_DATA), source: 'fallback'};
 }
 
 export interface AdminSessionStatus {

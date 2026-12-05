@@ -202,7 +202,11 @@ export function ProjectDetailModal({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="font-mono font-semibold uppercase tracking-wider text-[#C6A449]">
-          {project.isIllustrative ? labels.illustrativeBadge : labels.actualProjectBadge}
+          {project.isIllustrative
+            ? labels.illustrativeBadge
+            : project.status === 'ongoing'
+              ? labels.ongoingProjectBadge
+              : labels.completedProjectBadge}
         </span>
         <span className="inline-flex items-center gap-1.5 text-[#525B68]">
           <MapPin className="h-3.5 w-3.5 text-[#C6A449]" aria-hidden="true" />

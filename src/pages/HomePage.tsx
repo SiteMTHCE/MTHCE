@@ -6,6 +6,7 @@ import {t, UI_LABELS} from '../lib/i18n';
 import {HeroSection} from '../components/HeroSection';
 import {ServicesSection} from '../components/ServicesSection';
 import {ProjectsSection} from '../components/ProjectsSection';
+import {ClientReviewsSection} from '../components/ClientReviewsSection';
 import {
   WhyChooseSection,
   ChairmanSection,
@@ -181,7 +182,7 @@ export function HomePage({
         />
       )}
 
-      {/* F. Project Showcase */}
+      {/* F. Project Showcase (Completed + Running & Ongoing) */}
       {vis.projects && (
         <ProjectsSection
           siteData={siteData}
@@ -189,6 +190,11 @@ export function HomePage({
           onSelectProject={onSelectProject}
           onViewAll={() => onNavigate('/projects')}
         />
+      )}
+
+      {/* F2. Our Reputed Client Reviews */}
+      {vis.clientReviews !== false && (
+        <ClientReviewsSection siteData={siteData} lang={lang} />
       )}
 
       {/* G. Why Choose MTH */}

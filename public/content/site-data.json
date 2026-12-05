@@ -54,6 +54,126 @@
     "image": "/assets/aistudio/Chairman_Image__44fa498b.png",
     "phone": "+8801722-676477"
   },
+  "managingDirectors": [
+    {
+      "id": "md-civil",
+      "order": 1,
+      "name": {
+        "en": "Managing Director (Civil)",
+        "bn": "ম্যানেজিং ডিরেক্টর (সিভিল)"
+      },
+      "designation": {
+        "en": "Managing Director — Civil Division",
+        "bn": "ম্যানেজিং ডিরেক্টর — সিভিল বিভাগ"
+      },
+      "division": {
+        "en": "Civil Engineering Division",
+        "bn": "সিভিল ইঞ্জিনিয়ারিং বিভাগ"
+      },
+      "qualification": {
+        "en": "Civil Engineering & Infrastructure Operations",
+        "bn": "সিভিল ইঞ্জিনিয়ারিং ও অবকাঠামো পরিচালনা"
+      },
+      "biography": {
+        "en": "Leads deep piling, RCC foundations, heavy structural concreting, roadways, and civil field supervision teams.",
+        "bn": "ডিপ পাইলিং, আরসিসি ফাউন্ডেশন, সুপারস্ট্রাকচার, সড়ক নির্মাণ ও সিভিল সাইট তদারকি দল পরিচালনা করেন।"
+      },
+      "image": "",
+      "phone": "",
+      "roles": {
+        "en": [
+          "Project Engineer",
+          "Surveyor",
+          "Site Engineer",
+          "Site Supervisor"
+        ],
+        "bn": [
+          "প্রজেক্ট ইঞ্জিনিয়ার",
+          "সার্ভেয়ার",
+          "সাইট ইঞ্জিনিয়ার",
+          "সাইট সুপারভাইজার"
+        ]
+      }
+    },
+    {
+      "id": "md-mechanical",
+      "order": 2,
+      "name": {
+        "en": "Managing Director (Mechanical)",
+        "bn": "ম্যানেজিং ডিরেক্টর (মেকানিক্যাল)"
+      },
+      "designation": {
+        "en": "Managing Director — Mechanical Division",
+        "bn": "ম্যানেজিং ডিরেক্টর — মেকানিক্যাল বিভাগ"
+      },
+      "division": {
+        "en": "Mechanical & Piping Division",
+        "bn": "মেকানিক্যাল ও পাইপলাইন বিভাগ"
+      },
+      "qualification": {
+        "en": "Steel Erection, Pipeline & Pump Systems",
+        "bn": "স্টিল ইরেকশন, পাইপলাইন ও পাম্প সিস্টেমস"
+      },
+      "biography": {
+        "en": "Oversees structural steel framing erection, MS/HDPE pipeline fabrication, industrial pump stations, and HVAC installation.",
+        "bn": "ভারী স্টিল স্ট্রাকচার ইরেকশন, এমএস/এইচডিপিই পাইপলাইন, পাম্প স্টেশন ও এইচভিএসি স্থাপন কার্যক্রম পরিচালনা করেন।"
+      },
+      "image": "",
+      "phone": "",
+      "roles": {
+        "en": [
+          "Project Engineer",
+          "Surveyor",
+          "Site Engineer",
+          "Site Supervisor"
+        ],
+        "bn": [
+          "প্রজেক্ট ইঞ্জিনিয়ার",
+          "সার্ভেয়ার",
+          "সাইট ইঞ্জিনিয়ার",
+          "সাইট সুপারভাইজার"
+        ]
+      }
+    },
+    {
+      "id": "md-electrical",
+      "order": 3,
+      "name": {
+        "en": "Managing Director (Electrical)",
+        "bn": "ম্যানেজিং ডিরেক্টর (ইলেকট্রিক্যাল)"
+      },
+      "designation": {
+        "en": "Managing Director — Electrical Division",
+        "bn": "ম্যানেজিং ডিরেক্টর — ইলেকট্রিক্যাল বিভাগ"
+      },
+      "division": {
+        "en": "Electrical & Safety Systems Division",
+        "bn": "ইলেকট্রিক্যাল ও সেফটি সিস্টেমস বিভাগ"
+      },
+      "qualification": {
+        "en": "Industrial Power Distribution & Fire Safety",
+        "bn": "ইন্ডাস্ট্রিয়াল পাওয়ার ডিস্ট্রিবিউশন ও ফায়ার সেফটি"
+      },
+      "biography": {
+        "en": "Directs industrial switchgear, distribution boards, plant electrical wiring, HVAC power controls, and fire safety compliance.",
+        "bn": "ইন্ডাস্ট্রিয়াল সুইচগিয়ার, ডিবি প্যানেল, পাওয়ার ডিস্ট্রিবিউশন এবং ফায়ার সেফটি সিস্টেম বাস্তবায়ন পরিচালনা করেন।"
+      },
+      "image": "",
+      "phone": "",
+      "roles": {
+        "en": [
+          "Project Engineer",
+          "Site Engineer",
+          "Electrician"
+        ],
+        "bn": [
+          "প্রজেক্ট ইঞ্জিনিয়ার",
+          "সাইট ইঞ্জিনিয়ার",
+          "ইলেকট্রিশিয়ান"
+        ]
+      }
+    }
+  ],
   "contact": {
     "chairmanPhone": "+8801722-676477",
     "officePhone": "+8801833-233738",
@@ -122,8 +242,8 @@
       "bn": "সিভিল ওয়ার্ক, স্টিল স্ট্রাকচার, পাইপলাইন, পাম্প, ইলেকট্রিক্যাল ও এইচভিএসি, সড়ক-কালভার্ট এবং অফিস সাপ্লাই পর্যন্ত সমন্বিত সেবা।"
     },
     "projectsSectionTitle": {
-      "en": "Flagship Power & Infrastructure Projects",
-      "bn": "বাস্তবায়িত প্রধান বিদ্যুৎ ও অবকাঠামো প্রকল্পসমূহ"
+      "en": "Completed Power & Infrastructure Projects",
+      "bn": "সম্পন্ন প্রধান বিদ্যুৎ ও অবকাঠামো প্রকল্পসমূহ"
     },
     "projectsSectionSubtitle": {
       "en": "Field execution highlights across major national power plants and heavy industrial developments in Bangladesh.",
@@ -132,6 +252,22 @@
     "projectsIllustrativeNotice": {
       "en": "All featured projects below showcase field execution records from MTH Construction & Erection's company profile.",
       "bn": "নিচে প্রদর্শিত প্রকল্পগুলো এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন-এর অফিশিয়াল প্রোফাইলভুক্ত সাইট কাজের প্রমাণ।"
+    },
+    "ongoingProjectsSectionTitle": {
+      "en": "Running & Ongoing Projects",
+      "bn": "চলমান ও অনগোয়িং প্রকল্পসমূহ"
+    },
+    "ongoingProjectsSectionSubtitle": {
+      "en": "Active civil, structural steel, mechanical, and infrastructure contracts currently under site execution.",
+      "bn": "বর্তমানে মাঠে চলমান সিভিল, স্টিল স্ট্রাকচার, মেকানিক্যাল এবং অবকাঠামো প্রকল্পসমূহ।"
+    },
+    "clientReviewsTitle": {
+      "en": "Our Reputed Client Reviews",
+      "bn": "আমাদের সম্মানিত ক্লায়েন্টদের মতামত"
+    },
+    "clientReviewsSubtitle": {
+      "en": "Endorsements and feedback from industrial leaders, power plant operators, and infrastructure partners across Bangladesh.",
+      "bn": "দেশের শীর্ষস্থানীয় শিল্প প্রতিষ্ঠান, বিদ্যুৎকেন্দ্র ও অবকাঠামো অংশীদারদের মূল্যবান মতামত।"
     },
     "whyChooseTitle": {
       "en": "Our 6 Core Values & Engineering Standards",
@@ -147,7 +283,7 @@
     },
     "processSubtitle": {
       "en": "From technical survey and BOQ planning to field engineering, safety QA, and formal handover.",
-      "bn": "প্রাথমিক আলোচনা ও পরিকল্পনা থেকে শুরু করে সাইট বাস্তবায়ন, মান যাচাই এবং চূড়ান্ত হস্তান্তর।"
+      "bn": "প্রাথমিক আলোচনা ও পরিকল্পনা থেকে শুরু করে সাইট বাস্তবায়ন, মান যাচাই এবং চূড়ান্ত হস্তান্তর।"
     },
     "contactCtaTitle": {
       "en": "Ready to Discuss Your Construction or Engineering Requirement?",
@@ -162,6 +298,7 @@
       "about": true,
       "services": true,
       "projects": true,
+      "clientReviews": true,
       "whyChoose": true,
       "chairman": true,
       "process": true,
@@ -447,6 +584,7 @@
       "published": true,
       "featured": true,
       "isIllustrative": false,
+      "status": "completed",
       "category": {
         "en": "Power Plant Works",
         "bn": "বিদ্যুৎকেন্দ্র প্রকল্প"
@@ -498,6 +636,7 @@
       "published": true,
       "featured": true,
       "isIllustrative": false,
+      "status": "completed",
       "category": {
         "en": "Power Plant Works",
         "bn": "বিদ্যুৎকেন্দ্র প্রকল্প"
@@ -550,6 +689,7 @@
       "published": true,
       "featured": true,
       "isIllustrative": false,
+      "status": "completed",
       "category": {
         "en": "Mega Infrastructure",
         "bn": "মেগা অবকাঠামো"
@@ -595,6 +735,7 @@
       }
     }
   ],
+  "clientReviews": [],
   "whyChoosePillars": [
     {
       "id": "integrity",

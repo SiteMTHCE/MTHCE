@@ -23,8 +23,15 @@ import {
   Download,
   ArrowLeft,
   Loader2,
+  Quote,
 } from 'lucide-react';
-import type {ProjectEntry, ServiceEntry, SiteData} from '../types/site';
+import type {
+  ClientReviewEntry,
+  ManagingDirectorEntry,
+  ProjectEntry,
+  ServiceEntry,
+  SiteData,
+} from '../types/site';
 import {
   fetchAdminSession,
   adminLogin,
@@ -44,6 +51,7 @@ type AdminTab =
   | 'chairman'
   | 'services'
   | 'projects'
+  | 'reviews'
   | 'homepage'
   | 'media'
   | 'contact'
@@ -53,9 +61,10 @@ type AdminTab =
 const SIDEBAR_ITEMS: Array<{id: AdminTab; label: string; icon: typeof LayoutDashboard}> = [
   {id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard},
   {id: 'company', label: 'Company Info', icon: Building2},
-  {id: 'chairman', label: 'Chairman Profile', icon: UserCheck},
+  {id: 'chairman', label: 'Chairman & Organogram', icon: UserCheck},
   {id: 'services', label: 'Services', icon: Wrench},
-  {id: 'projects', label: 'Projects', icon: FolderKanban},
+  {id: 'projects', label: 'Projects (Done & Ongoing)', icon: FolderKanban},
+  {id: 'reviews', label: 'Client Reviews', icon: Quote},
   {id: 'homepage', label: 'Homepage Layout', icon: Home},
   {id: 'media', label: 'Media Assets', icon: ImageIcon},
   {id: 'contact', label: 'Contact & WhatsApp', icon: Phone},
@@ -302,27 +311,102 @@ export function AdminPage({
     updateDraft((prev) => ({...prev, services: [...prev.services, newItem]}));
   };
 
-  const addProject = () => {
+  const addProject = (status: 'completed' | 'ongoing' = 'completed') => {
+    const isOngoing = status === 'ongoing';
     const newProj: ProjectEntry = {
       id: `project-${Date.now()}`,
       order: draft.projects.length + 1,
       published: true,
       featured: false,
       isIllustrative: false,
+      status,
       category: {en: 'Civil Construction', bn: 'সিভিল নির্মাণ'},
-      title: {en: 'New MTH Project', bn: 'নতুন এমটিএইচ প্রকল্প'},
+      title: {
+        en: isOngoing ? 'New Ongoing MTH Project' : 'New Completed MTH Project',
+        bn: isOngoing ? 'নতুন চলমান এমটিএইচ প্রকল্প' : 'নতুন সম্পন্ন এমটিএইচ প্রকল্প',
+      },
       shortDescription: {en: 'Brief summary of project scope.', bn: 'প্রকল্পের সংক্ষিপ্ত বিবরণ।'},
       fullDescription: {en: 'Complete structural details and engineering execution.', bn: 'বিস্তারিত নির্মাণ বিবরণ।'},
       location: {en: 'Chattogram, Bangladesh', bn: 'চট্টগ্রাম, বাংলাদেশ'},
-      dateLabel: {en: '2025', bn: '২০২৫'},
-      images: ['/images/projects/illustrative-steel-erection.jpg'],
-      scopeTags: {en: ['Civil Works'], bn: ['সিভিল কাজ']},
+      dateLabel: {en: isOngoing ? 'Ongoing (2025)' : '2025', bn: isOngoing ? 'চলমান (২০২৫)' : '২০২৫'},
+      images: ['/images/projects/umpl-1.jpg'],
+      scopeTags: {en: ['Civil Works'], bn: ['সিভিল ওয়ার্ক']},
     };
     updateDraft((prev) => ({...prev, projects: [...prev.projects, newProj]}));
   };
 
+  const addManagingDirector = () => {
+    const current = draft.managingDirectors || [];
+    const newMd: ManagingDirectorEntry = {
+      id: `md-${Date.now()}`,
+      order: current.length + 1,
+      name: {en: 'New Managing Director', bn: 'নতুন ম্যানেজিং ডিরেক্টর'},
+      designation: {en: 'Managing Director', bn: 'ম্যানেজিং ডিরেক্টর'},
+      division: {en: 'Engineering Division', bn: 'প্রকৌশল বিভাগ'},
+      qualification: {en: 'Engineering & Operations', bn: 'প্রকৌশল ও পরিচালনা'},
+      biography: {en: 'Division leadership and site execution oversight.', bn: 'বিভাগীয় নেতৃত্ব ও সাইট বাস্তবায়ন তদারকি।'},
+      image: '',
+      phone: '',
+      roles: {en: ['Project Engineer', 'Site Engineer'], bn: ['প্রজেক্ট ইঞ্জিনিয়ার', 'সাইট ইঞ্জিনিয়ার']},
+    };
+    updateDraft((prev) => ({
+      ...prev,
+      managingDirectors: [...(prev.managingDirectors || []), newMd],
+    }));
+  };
+
+  const moveManagingDirector = (idx: number, dir: -1 | 1) => {
+    updateDraft((prev) => {
+      const sorted = [...(prev.managingDirectors || [])].sort((a, b) => a.order - b.order);
+      const target = idx + dir;
+      if (target < 0 || target >= sorted.length) return prev;
+      [sorted[idx], sorted[target]] = [sorted[target], sorted[idx]];
+      return {
+        ...prev,
+        managingDirectors: sorted.map((m, i) => ({...m, order: i + 1})),
+      };
+    });
+  };
+
+  const addClientReview = () => {
+    const current = draft.clientReviews || [];
+    const newRev: ClientReviewEntry = {
+      id: `review-${Date.now()}`,
+      order: current.length + 1,
+      published: true,
+      companyName: {en: 'Client Organization Name', bn: 'ক্লায়েন্ট প্রতিষ্ঠানের নাম'},
+      companyLogo: '',
+      reviewerName: {en: '', bn: ''},
+      reviewerRole: {en: '', bn: ''},
+      projectName: {en: '', bn: ''},
+      comment: {
+        en: 'Write client feedback or project endorsement here.',
+        bn: 'এখানে ক্লায়েন্টের মতামত বা প্রশংসাপত্র লিখুন।',
+      },
+    };
+    updateDraft((prev) => ({
+      ...prev,
+      clientReviews: [...(prev.clientReviews || []), newRev],
+    }));
+  };
+
+  const moveClientReview = (idx: number, dir: -1 | 1) => {
+    updateDraft((prev) => {
+      const sorted = [...(prev.clientReviews || [])].sort((a, b) => a.order - b.order);
+      const target = idx + dir;
+      if (target < 0 || target >= sorted.length) return prev;
+      [sorted[idx], sorted[target]] = [sorted[target], sorted[idx]];
+      return {
+        ...prev,
+        clientReviews: sorted.map((r, i) => ({...r, order: i + 1})),
+      };
+    });
+  };
+
   const sortedServices = [...draft.services].sort((a, b) => a.order - b.order);
   const sortedProjects = [...draft.projects].sort((a, b) => a.order - b.order);
+  const sortedMds = [...(draft.managingDirectors || [])].sort((a, b) => a.order - b.order);
+  const sortedReviews = [...(draft.clientReviews || [])].sort((a, b) => a.order - b.order);
 
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-[#222831]">
@@ -478,7 +562,7 @@ export function AdminPage({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="border border-[#101D3B]/12 bg-[#F5F6F8] p-5">
                   <div className="font-mono text-xs uppercase text-[#525B68]">Published Services</div>
                   <div className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#101D3B]">
@@ -487,16 +571,23 @@ export function AdminPage({
                 </div>
 
                 <div className="border border-[#101D3B]/12 bg-[#F5F6F8] p-5">
-                  <div className="font-mono text-xs uppercase text-[#525B68]">Published Projects</div>
+                  <div className="font-mono text-xs uppercase text-[#525B68]">Completed Projects</div>
                   <div className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#101D3B]">
-                    {draft.projects.filter((p) => p.published).length} / {draft.projects.length}
+                    {draft.projects.filter((p) => p.published && p.status !== 'ongoing').length}
                   </div>
                 </div>
 
                 <div className="border border-[#101D3B]/12 bg-[#F5F6F8] p-5">
-                  <div className="font-mono text-xs uppercase text-[#525B68]">Establishment Year</div>
-                  <div className="mt-2 font-display text-2xl font-bold text-[#101D3B]">
-                    {draft.company.establishmentYear.trim() || 'Hidden (Unset)'}
+                  <div className="font-mono text-xs uppercase text-[#525B68]">Ongoing Projects</div>
+                  <div className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#101D3B]">
+                    {draft.projects.filter((p) => p.published && p.status === 'ongoing').length}
+                  </div>
+                </div>
+
+                <div className="border border-[#101D3B]/12 bg-[#F5F6F8] p-5">
+                  <div className="font-mono text-xs uppercase text-[#525B68]">Client Reviews</div>
+                  <div className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#101D3B]">
+                    {sortedReviews.filter((r) => r.published).length}
                   </div>
                 </div>
               </div>
@@ -506,10 +597,24 @@ export function AdminPage({
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button
                     type="button"
-                    onClick={() => setActiveTab('company')}
+                    onClick={() => setActiveTab('chairman')}
                     className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
                   >
-                    Edit Company &amp; Year
+                    Chairman &amp; Managing Directors
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('projects')}
+                    className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
+                  >
+                    Manage Completed &amp; Ongoing Projects
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('reviews')}
+                    className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
+                  >
+                    Manage Client Reviews
                   </button>
                   <button
                     type="button"
@@ -517,20 +622,6 @@ export function AdminPage({
                     className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
                   >
                     Manage Services
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('projects')}
-                    className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
-                  >
-                    Replace Illustrative Photos
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('contact')}
-                    className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
-                  >
-                    Update WhatsApp Config
                   </button>
                 </div>
                 <p className="mt-4 font-mono text-xs text-[#525B68]">
@@ -643,60 +734,286 @@ export function AdminPage({
             </div>
           )}
 
-          {/* C. Chairman Profile */}
+          {/* C. Chairman Profile & Company Organogram (Managing Directors) */}
           {activeTab === 'chairman' && (
-            <div className="space-y-5">
-              <h2 className="font-display text-xl font-bold text-[#101D3B]">Chairman Profile</h2>
+            <div className="space-y-8">
+              <div className="space-y-5">
+                <h2 className="font-display text-xl font-bold text-[#101D3B]">Chairman Profile</h2>
 
-              <ImageUploadField
-                label="Chairman Portrait"
-                imageUrl={draft.chairman.image}
-                uploadLabel="chairman-portrait"
-                onChangeUrl={(image) =>
-                  updateDraft((p) => ({...p, chairman: {...p.chairman, image}}))
-                }
-              />
-
-              <LocalizedInput
-                label="Chairman Name"
-                value={draft.chairman.name}
-                onChange={(name) => updateDraft((p) => ({...p, chairman: {...p.chairman, name}}))}
-              />
-              <LocalizedInput
-                label="Designation"
-                value={draft.chairman.designation}
-                onChange={(designation) =>
-                  updateDraft((p) => ({...p, chairman: {...p.chairman, designation}}))
-                }
-              />
-              <LocalizedInput
-                label="Academic & Professional Qualification"
-                value={draft.chairman.qualification}
-                onChange={(qualification) =>
-                  updateDraft((p) => ({...p, chairman: {...p.chairman, qualification}}))
-                }
-              />
-              <LocalizedTextarea
-                label="Biography"
-                rows={4}
-                value={draft.chairman.biography}
-                onChange={(biography) =>
-                  updateDraft((p) => ({...p, chairman: {...p.chairman, biography}}))
-                }
-              />
-
-              <div className="border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
-                  Chairman Direct Contact Number
-                </label>
-                <input
-                  type="text"
-                  value={draft.chairman.phone}
-                  onChange={(e) =>
-                    updateDraft((p) => ({...p, chairman: {...p.chairman, phone: e.target.value}}))
+                <ImageUploadField
+                  label="Chairman Portrait"
+                  imageUrl={draft.chairman.image}
+                  uploadLabel="chairman-portrait"
+                  onChangeUrl={(image) =>
+                    updateDraft((p) => ({...p, chairman: {...p.chairman, image}}))
                   }
-                  className="mt-1.5 w-full max-w-sm border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
                 />
+
+                <LocalizedInput
+                  label="Chairman Name"
+                  value={draft.chairman.name}
+                  onChange={(name) => updateDraft((p) => ({...p, chairman: {...p.chairman, name}}))}
+                />
+                <LocalizedInput
+                  label="Designation"
+                  value={draft.chairman.designation}
+                  onChange={(designation) =>
+                    updateDraft((p) => ({...p, chairman: {...p.chairman, designation}}))
+                  }
+                />
+                <LocalizedInput
+                  label="Academic & Professional Qualification"
+                  value={draft.chairman.qualification}
+                  onChange={(qualification) =>
+                    updateDraft((p) => ({...p, chairman: {...p.chairman, qualification}}))
+                  }
+                />
+                <LocalizedTextarea
+                  label="Biography"
+                  rows={4}
+                  value={draft.chairman.biography}
+                  onChange={(biography) =>
+                    updateDraft((p) => ({...p, chairman: {...p.chairman, biography}}))
+                  }
+                />
+
+                <div className="border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
+                    Chairman Direct Contact Number
+                  </label>
+                  <input
+                    type="text"
+                    value={draft.chairman.phone}
+                    onChange={(e) =>
+                      updateDraft((p) => ({...p, chairman: {...p.chairman, phone: e.target.value}}))
+                    }
+                    className="mt-1.5 w-full max-w-sm border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Managing Directors in Company Organogram */}
+              <div className="space-y-5 border-t border-[#101D3B]/15 pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[#101D3B]">
+                      Company Organogram — Managing Directors ({sortedMds.length})
+                    </h3>
+                    <p className="text-xs text-[#525B68]">
+                      Upload Managing Director portraits and edit division details displayed in the About Page Organogram.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addManagingDirector}
+                    className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Managing Director</span>
+                  </button>
+                </div>
+
+                <div className="space-y-6">
+                  {sortedMds.map((md, idx) => (
+                    <div key={md.id} className="space-y-4 border border-[#101D3B]/15 p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
+                        <div className="flex items-center gap-3">
+                          <span className="bg-[#101D3B] px-2.5 py-1 font-mono text-xs font-bold text-[#C6A449]">
+                            MD #{idx + 1}
+                          </span>
+                          <span className="font-display text-base font-bold text-[#101D3B]">
+                            {md.name.en}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => moveManagingDirector(idx, -1)}
+                            disabled={idx === 0}
+                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                            aria-label="Move up"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveManagingDirector(idx, 1)}
+                            disabled={idx === sortedMds.length - 1}
+                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                            aria-label="Move down"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateDraft((p) => ({
+                                ...p,
+                                managingDirectors: (p.managingDirectors || []).filter(
+                                  (m) => m.id !== md.id,
+                                ),
+                              }))
+                            }
+                            className="border border-red-200 bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
+                            aria-label="Delete Managing Director"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <ImageUploadField
+                        label="Managing Director Portrait (Displayed smaller than Chairman)"
+                        imageUrl={md.image}
+                        uploadLabel={`md-${md.id}`}
+                        allowRemove={Boolean(md.image)}
+                        onChangeUrl={(image) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            managingDirectors: (p.managingDirectors || []).map((m) =>
+                              m.id === md.id ? {...m, image} : m,
+                            ),
+                          }))
+                        }
+                      />
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <LocalizedInput
+                          label="Full Name"
+                          value={md.name}
+                          onChange={(name) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, name} : m,
+                              ),
+                            }))
+                          }
+                        />
+                        <LocalizedInput
+                          label="Designation"
+                          value={md.designation}
+                          onChange={(designation) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, designation} : m,
+                              ),
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <LocalizedInput
+                          label="Engineering Division"
+                          value={md.division}
+                          onChange={(division) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, division} : m,
+                              ),
+                            }))
+                          }
+                        />
+                        <LocalizedInput
+                          label="Qualification / Expertise"
+                          value={md.qualification}
+                          onChange={(qualification) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, qualification} : m,
+                              ),
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <LocalizedTextarea
+                        label="Biography / Responsibility Details"
+                        rows={2}
+                        value={md.biography}
+                        onChange={(biography) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            managingDirectors: (p.managingDirectors || []).map((m) =>
+                              m.id === md.id ? {...m, biography} : m,
+                            ),
+                          }))
+                        }
+                      />
+
+                      <div className="border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
+                          Direct Phone (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={md.phone}
+                          onChange={(e) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, phone: e.target.value} : m,
+                              ),
+                            }))
+                          }
+                          placeholder="+8801XXXXXXXXX"
+                          className="mt-1.5 w-full max-w-sm border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5 sm:grid-cols-2">
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
+                            Team Roles Under MD (EN — one per line)
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={md.roles.en.join('\n')}
+                            onChange={(e) => {
+                              const lines = e.target.value
+                                .split('\n')
+                                .map((l) => l.trim())
+                                .filter(Boolean);
+                              updateDraft((p) => ({
+                                ...p,
+                                managingDirectors: (p.managingDirectors || []).map((m) =>
+                                  m.id === md.id ? {...m, roles: {...m.roles, en: lines}} : m,
+                                ),
+                              }));
+                            }}
+                            className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
+                            Team Roles Under MD (BN — প্রতি লাইনে একটি)
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={md.roles.bn.join('\n')}
+                            onChange={(e) => {
+                              const lines = e.target.value
+                                .split('\n')
+                                .map((l) => l.trim())
+                                .filter(Boolean);
+                              updateDraft((p) => ({
+                                ...p,
+                                managingDirectors: (p.managingDirectors || []).map((m) =>
+                                  m.id === md.id ? {...m, roles: {...m.roles, bn: lines}} : m,
+                                ),
+                              }));
+                            }}
+                            className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -895,7 +1212,7 @@ export function AdminPage({
             </div>
           )}
 
-          {/* E. Projects Management */}
+          {/* E. Projects Management (Completed & Running/Ongoing) */}
           {activeTab === 'projects' && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -904,28 +1221,74 @@ export function AdminPage({
                     Projects &amp; Gallery Management ({sortedProjects.length})
                   </h2>
                   <p className="text-xs text-[#525B68]">
-                    Toggle &ldquo;Illustrative Stock Imagery&rdquo; off once you upload real MTH project site photography.
+                    Completed: {sortedProjects.filter((p) => p.status !== 'ongoing').length} · Running &amp; Ongoing:{' '}
+                    {sortedProjects.filter((p) => p.status === 'ongoing').length}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={addProject}
-                  className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Project</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => addProject('completed')}
+                    className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Completed Project</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => addProject('ongoing')}
+                    className="inline-flex items-center gap-1.5 border border-[#C6A449] bg-[#C6A449]/15 px-4 py-2 text-xs font-bold text-[#101D3B] hover:bg-[#C6A449]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Running / Ongoing Project</span>
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-6">
                 {sortedProjects.map((proj) => (
                   <div key={proj.id} className="space-y-4 border border-[#101D3B]/15 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
-                      <span className="font-display text-base font-bold text-[#101D3B]">
-                        {proj.title.en}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span
+                          className={`px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase ${
+                            proj.status === 'ongoing'
+                              ? 'bg-[#101D3B] text-[#C6A449]'
+                              : 'border border-[#101D3B]/20 bg-[#F5F6F8] text-[#101D3B]'
+                          }`}
+                        >
+                          {proj.status === 'ongoing' ? 'Running & Ongoing' : 'Completed'}
+                        </span>
+                        <span className="font-display text-base font-bold text-[#101D3B]">
+                          {proj.title.en}
+                        </span>
+                      </div>
 
                       <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                        <label className="inline-flex items-center gap-1.5">
+                          <span>Status:</span>
+                          <select
+                            value={proj.status === 'ongoing' ? 'ongoing' : 'completed'}
+                            onChange={(e) =>
+                              updateDraft((p) => ({
+                                ...p,
+                                projects: p.projects.map((item) =>
+                                  item.id === proj.id
+                                    ? {
+                                        ...item,
+                                        status: e.target.value as 'completed' | 'ongoing',
+                                      }
+                                    : item,
+                                ),
+                              }))
+                            }
+                            className="border border-[#101D3B]/20 bg-white px-2 py-1 text-xs font-semibold text-[#101D3B]"
+                          >
+                            <option value="completed">Completed Project</option>
+                            <option value="ongoing">Running &amp; Ongoing</option>
+                          </select>
+                        </label>
+
                         <label className="inline-flex items-center gap-1.5">
                           <input
                             type="checkbox"
@@ -1181,6 +1544,194 @@ export function AdminPage({
             </div>
           )}
 
+          {/* E2. Our Reputed Client Reviews Management */}
+          {activeTab === 'reviews' && (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-display text-xl font-bold text-[#101D3B]">
+                    Our Reputed Client Reviews ({sortedReviews.length})
+                  </h2>
+                  <p className="text-xs text-[#525B68]">
+                    Upload client company logos and add verified project reviews / endorsements shown on the public homepage.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={addClientReview}
+                  className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Client Review</span>
+                </button>
+              </div>
+
+              {sortedReviews.length === 0 ? (
+                <div className="border border-dashed border-[#101D3B]/25 bg-[#F5F6F8] p-8 text-center">
+                  <Quote className="mx-auto h-7 w-7 text-[#C6A449]" />
+                  <p className="mt-2 font-display text-base font-bold text-[#101D3B]">
+                    No client reviews added yet
+                  </p>
+                  <p className="mt-1 text-xs text-[#525B68]">
+                    Click &ldquo;Add Client Review&rdquo; above to upload a client company logo and comment.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {sortedReviews.map((rev, idx) => (
+                    <div key={rev.id} className="space-y-4 border border-[#101D3B]/15 p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
+                        <div className="flex items-center gap-3">
+                          <span className="bg-[#101D3B] px-2.5 py-1 font-mono text-xs font-bold text-[#C6A449]">
+                            #{idx + 1}
+                          </span>
+                          <span className="font-display text-base font-bold text-[#101D3B]">
+                            {rev.companyName.en}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <label className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                            <input
+                              type="checkbox"
+                              checked={rev.published}
+                              onChange={(e) =>
+                                updateDraft((p) => ({
+                                  ...p,
+                                  clientReviews: (p.clientReviews || []).map((item) =>
+                                    item.id === rev.id
+                                      ? {...item, published: e.target.checked}
+                                      : item,
+                                  ),
+                                }))
+                              }
+                            />
+                            <span>Published</span>
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => moveClientReview(idx, -1)}
+                            disabled={idx === 0}
+                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                            aria-label="Move review up"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveClientReview(idx, 1)}
+                            disabled={idx === sortedReviews.length - 1}
+                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                            aria-label="Move review down"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateDraft((p) => ({
+                                ...p,
+                                clientReviews: (p.clientReviews || []).filter(
+                                  (item) => item.id !== rev.id,
+                                ),
+                              }))
+                            }
+                            className="border border-red-200 bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
+                            aria-label="Delete review"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <ImageUploadField
+                        label="Client Company Logo"
+                        imageUrl={rev.companyLogo}
+                        uploadLabel={`client-logo-${rev.id}`}
+                        allowRemove={Boolean(rev.companyLogo)}
+                        onChangeUrl={(companyLogo) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            clientReviews: (p.clientReviews || []).map((item) =>
+                              item.id === rev.id ? {...item, companyLogo} : item,
+                            ),
+                          }))
+                        }
+                      />
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <LocalizedInput
+                          label="Client Company Name"
+                          value={rev.companyName}
+                          onChange={(companyName) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              clientReviews: (p.clientReviews || []).map((item) =>
+                                item.id === rev.id ? {...item, companyName} : item,
+                              ),
+                            }))
+                          }
+                        />
+                        <LocalizedInput
+                          label="Project Reference (Optional)"
+                          value={rev.projectName}
+                          onChange={(projectName) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              clientReviews: (p.clientReviews || []).map((item) =>
+                                item.id === rev.id ? {...item, projectName} : item,
+                              ),
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <LocalizedTextarea
+                        label="Client Review / Comment"
+                        rows={3}
+                        value={rev.comment}
+                        onChange={(comment) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            clientReviews: (p.clientReviews || []).map((item) =>
+                              item.id === rev.id ? {...item, comment} : item,
+                            ),
+                          }))
+                        }
+                      />
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <LocalizedInput
+                          label="Reviewer Name (Optional)"
+                          value={rev.reviewerName}
+                          onChange={(reviewerName) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              clientReviews: (p.clientReviews || []).map((item) =>
+                                item.id === rev.id ? {...item, reviewerName} : item,
+                              ),
+                            }))
+                          }
+                        />
+                        <LocalizedInput
+                          label="Reviewer Designation / Role (Optional)"
+                          value={rev.reviewerRole}
+                          onChange={(reviewerRole) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              clientReviews: (p.clientReviews || []).map((item) =>
+                                item.id === rev.id ? {...item, reviewerRole} : item,
+                              ),
+                            }))
+                          }
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* F. Homepage Layout, Section Headers & Work Process */}
           {activeTab === 'homepage' && (
             <div className="space-y-6">
@@ -1314,6 +1865,70 @@ export function AdminPage({
                     updateDraft((p) => ({
                       ...p,
                       homepage: {...p.homepage, projectsIllustrativeNotice},
+                    }))
+                  }
+                />
+
+                <LocalizedInput
+                  label="Ongoing Projects Section Title"
+                  value={
+                    draft.homepage.ongoingProjectsSectionTitle || {
+                      en: 'Running & Ongoing Projects',
+                      bn: 'চলমান ও অনগোয়িং প্রকল্পসমূহ',
+                    }
+                  }
+                  onChange={(ongoingProjectsSectionTitle) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      homepage: {...p.homepage, ongoingProjectsSectionTitle},
+                    }))
+                  }
+                />
+                <LocalizedTextarea
+                  label="Ongoing Projects Section Subtitle"
+                  rows={2}
+                  value={
+                    draft.homepage.ongoingProjectsSectionSubtitle || {
+                      en: 'Active civil, structural steel, mechanical, and infrastructure contracts currently under site execution.',
+                      bn: 'বর্তমানে মাঠে চলমান সিভিল, স্টিল স্ট্রাকচার, মেকানিক্যাল এবং অবকাঠামো প্রকল্পসমূহ।',
+                    }
+                  }
+                  onChange={(ongoingProjectsSectionSubtitle) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      homepage: {...p.homepage, ongoingProjectsSectionSubtitle},
+                    }))
+                  }
+                />
+
+                <LocalizedInput
+                  label="Client Reviews Section Title"
+                  value={
+                    draft.homepage.clientReviewsTitle || {
+                      en: 'Our Reputed Client Reviews',
+                      bn: 'আমাদের সম্মানিত ক্লায়েন্টদের মতামত',
+                    }
+                  }
+                  onChange={(clientReviewsTitle) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      homepage: {...p.homepage, clientReviewsTitle},
+                    }))
+                  }
+                />
+                <LocalizedTextarea
+                  label="Client Reviews Section Subtitle"
+                  rows={2}
+                  value={
+                    draft.homepage.clientReviewsSubtitle || {
+                      en: 'Endorsements and feedback from industrial leaders, power plant operators, and infrastructure partners across Bangladesh.',
+                      bn: 'দেশের শীর্ষস্থানীয় শিল্প প্রতিষ্ঠান, বিদ্যুৎকেন্দ্র ও অবকাঠামো অংশীদারদের মূল্যবান মতামত।',
+                    }
+                  }
+                  onChange={(clientReviewsSubtitle) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      homepage: {...p.homepage, clientReviewsSubtitle},
                     }))
                   }
                 />
@@ -1489,7 +2104,7 @@ export function AdminPage({
                     >
                       <input
                         type="checkbox"
-                        checked={draft.homepage.sectionVisibility[key]}
+                        checked={draft.homepage.sectionVisibility[key] !== false}
                         onChange={(e) =>
                           updateDraft((p) => ({
                             ...p,

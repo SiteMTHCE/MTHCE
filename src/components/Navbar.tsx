@@ -50,25 +50,25 @@ export function Navbar({
     <header className="sticky top-0 z-40 shadow-xs">
       {/* Main Navigation Header */}
       <div className="border-b border-[#182B52]/10 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[84px] max-w-7xl items-center justify-between gap-4 px-4 sm:h-[90px] sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2.5 px-3.5 sm:h-[90px] sm:gap-4 sm:px-6 lg:px-10">
           {/* Prominent Brand Logo Lockup */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="group flex shrink-0 items-center gap-3.5 focus:outline-none"
+            className="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:shrink-0 sm:gap-3.5"
           >
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-[#C6A449]/45 bg-white p-1 shadow-xs transition-transform duration-300 group-hover:scale-[1.03] sm:h-[70px] sm:w-[70px]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#C6A449]/45 bg-white p-1 shadow-xs transition-transform duration-300 group-hover:scale-[1.03] sm:h-[70px] sm:w-[70px]">
               <img
                 src={settings.logoUrl || '/assets/aistudio/MTH_Logo_005f69c5.jpg'}
                 alt={`${t(company.name, lang)} logo`}
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="hidden flex-col sm:flex">
-              <span className="font-display text-sm font-extrabold tracking-tight text-[#182B52] md:text-base whitespace-nowrap">
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display text-[12px] font-extrabold leading-tight tracking-tight text-[#182B52] sm:text-sm md:text-base sm:whitespace-nowrap">
                 {t(company.name, lang)}
               </span>
-              <span className="mt-0.5 font-serif text-xs italic font-semibold tracking-wide text-[#C6A449] whitespace-nowrap">
+              <span className="mt-0.5 hidden font-serif text-xs italic font-semibold tracking-wide text-[#C6A449] whitespace-nowrap sm:block">
                 {lang === 'bn' ? 'প্রকৌশল ও নির্মাণ প্রতিষ্ঠান' : 'Construction & Engineering'}
               </span>
             </span>

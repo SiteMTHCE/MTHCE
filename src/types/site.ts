@@ -25,6 +25,7 @@ export interface ProjectEntry {
   published: boolean;
   featured: boolean;
   isIllustrative: boolean;
+  status?: 'completed' | 'ongoing';
   category: LocalizedText;
   title: LocalizedText;
   shortDescription: LocalizedText;
@@ -36,6 +37,34 @@ export interface ProjectEntry {
     en: string[];
     bn: string[];
   };
+}
+
+export interface ManagingDirectorEntry {
+  id: string;
+  order: number;
+  name: LocalizedText;
+  designation: LocalizedText;
+  division: LocalizedText;
+  qualification: LocalizedText;
+  biography: LocalizedText;
+  image: string;
+  phone: string;
+  roles: {
+    en: string[];
+    bn: string[];
+  };
+}
+
+export interface ClientReviewEntry {
+  id: string;
+  order: number;
+  published: boolean;
+  companyName: LocalizedText;
+  companyLogo: string;
+  reviewerName: LocalizedText;
+  reviewerRole: LocalizedText;
+  projectName: LocalizedText;
+  comment: LocalizedText;
 }
 
 export interface ValuePillar {
@@ -80,6 +109,7 @@ export interface SiteData {
     image: string;
     phone: string;
   };
+  managingDirectors?: ManagingDirectorEntry[];
   contact: {
     chairmanPhone: string;
     officePhone: string;
@@ -104,6 +134,10 @@ export interface SiteData {
     projectsSectionTitle: LocalizedText;
     projectsSectionSubtitle: LocalizedText;
     projectsIllustrativeNotice: LocalizedText;
+    ongoingProjectsSectionTitle?: LocalizedText;
+    ongoingProjectsSectionSubtitle?: LocalizedText;
+    clientReviewsTitle?: LocalizedText;
+    clientReviewsSubtitle?: LocalizedText;
     whyChooseTitle: LocalizedText;
     whyChooseSubtitle: LocalizedText;
     processTitle: LocalizedText;
@@ -115,6 +149,7 @@ export interface SiteData {
       about: boolean;
       services: boolean;
       projects: boolean;
+      clientReviews?: boolean;
       whyChoose: boolean;
       chairman: boolean;
       process: boolean;
@@ -123,6 +158,7 @@ export interface SiteData {
   };
   services: ServiceEntry[];
   projects: ProjectEntry[];
+  clientReviews?: ClientReviewEntry[];
   whyChoosePillars: ValuePillar[];
   workProcess: ProcessStep[];
   seo: {
