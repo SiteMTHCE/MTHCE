@@ -105,6 +105,8 @@ export interface AdminSessionStatus {
   githubConfigured: boolean;
   githubRepo: string | null;
   githubBranch: string | null;
+  missingGithubVars?: string[];
+  githubOwnerHasSpace?: boolean;
   functionsAvailable: boolean;
 }
 
@@ -123,6 +125,8 @@ export async function fetchAdminSession(): Promise<AdminSessionStatus> {
         githubConfigured: false,
         githubRepo: null,
         githubBranch: null,
+        missingGithubVars: [],
+        githubOwnerHasSpace: false,
         functionsAvailable: false,
       };
     }
@@ -138,6 +142,8 @@ export async function fetchAdminSession(): Promise<AdminSessionStatus> {
       githubConfigured: false,
       githubRepo: null,
       githubBranch: null,
+      missingGithubVars: [],
+      githubOwnerHasSpace: false,
       functionsAvailable: false,
     };
   }

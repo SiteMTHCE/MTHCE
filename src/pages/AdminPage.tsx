@@ -228,12 +228,26 @@ export function AdminPage({
                 {session.authSecretsConfigured ? 'Configured' : 'Missing Secrets'}
               </span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-[#525B68]">GitHub Repository Sync</span>
               <span className={session.githubConfigured ? 'font-bold text-emerald-700' : 'font-bold text-amber-700'}>
-                {session.githubConfigured ? session.githubRepo : 'Not Configured'}
+                {session.githubConfigured
+                  ? session.githubRepo
+                  : session.githubOwnerHasSpace
+                    ? 'Invalid GITHUB_OWNER (has space)'
+                    : 'Not Configured'}
               </span>
             </div>
+            {!session.githubConfigured &&
+              session.functionsAvailable &&
+              ((session.missingGithubVars && session.missingGithubVars.length > 0) ||
+                session.githubOwnerHasSpace) && (
+                <p className="border-t border-[#101D3B]/10 pt-2 text-[11px] leading-relaxed text-amber-800">
+                  {session.githubOwnerHasSpace
+                    ? 'GITHUB_OWNER must be your exact GitHub username from the repository URL (no spaces).'
+                    : `Add in Cloudflare Worker Settings → Variables & Secrets: ${session.missingGithubVars?.join(', ')}`}
+                </p>
+              )}
           </div>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
