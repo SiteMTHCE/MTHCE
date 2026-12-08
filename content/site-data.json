@@ -575,6 +575,32 @@
           "সময়মতো নিয়মিত অপারেশনাল সামগ্রী ডেলিভারি"
         ]
       }
+    },
+    {
+      "id": "service-1796726757241",
+      "order": 10,
+      "published": true,
+      "image": "/uploads/mth-service-service-1796726757241-1796727388052.webp",
+      "title": {
+        "en": "Shipbuilding and Ship Repair",
+        "bn": "নতুন প্রকৌশল সেবা"
+      },
+      "shortDescription": {
+        "en": "Short description for service card.",
+        "bn": "সংক্ষিপ্ত বিবরণ।"
+      },
+      "fullDescription": {
+        "en": "Full technical scope description.",
+        "bn": "বিস্তারিত কারিগরি বিবরণ।"
+      },
+      "highlights": {
+        "en": [
+          "Engineering quality control"
+        ],
+        "bn": [
+          "প্রকৌশলগত মান নিয়ন্ত্রণ"
+        ]
+      }
     }
   ],
   "projects": [
@@ -1034,5 +1060,5 @@
       "bn": "© {year} এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
     }
   },
-  "updatedAt": "2026-12-08T10:18:14.888Z"
+  "updatedAt": "2026-12-08T10:57:14.198Z"
 }
