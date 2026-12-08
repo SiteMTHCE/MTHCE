@@ -733,6 +733,49 @@
           "হেভি পাইলিং"
         ]
       }
+    },
+    {
+      "id": "project-1796724137081",
+      "order": 4,
+      "published": true,
+      "featured": false,
+      "isIllustrative": false,
+      "status": "ongoing",
+      "category": {
+        "en": "Civil Construction",
+        "bn": "সিভিল নির্মাণ"
+      },
+      "title": {
+        "en": "Sample group llc",
+        "bn": "Sample group  llc"
+      },
+      "shortDescription": {
+        "en": "On going ",
+        "bn": "On going "
+      },
+      "fullDescription": {
+        "en": "NO details ",
+        "bn": "NO details "
+      },
+      "location": {
+        "en": "Chattogram, Bangladesh",
+        "bn": "চট্টগ্রাম, বাংলাদেশ"
+      },
+      "dateLabel": {
+        "en": "Ongoing (2025)",
+        "bn": "চলমান (২০২৫)"
+      },
+      "images": [
+        "/uploads/mth-project-project-1796724137081-1-1796724213154.webp"
+      ],
+      "scopeTags": {
+        "en": [
+          "Civil Works"
+        ],
+        "bn": [
+          "সিভিল ওয়ার্ক"
+        ]
+      }
     }
   ],
   "clientReviews": [
@@ -991,5 +1034,5 @@
       "bn": "© {year} এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
     }
   },
-  "updatedAt": "2026-12-08T10:00:10.814Z"
+  "updatedAt": "2026-12-08T10:03:39.201Z"
 }
