@@ -59,12 +59,12 @@
       "id": "md-civil",
       "order": 1,
       "name": {
-        "en": "Managing Director (Civil)",
-        "bn": "ম্যানেজিং ডিরেক্টর (সিভিল)"
+        "en": "Md. Helal Uddin",
+        "bn": "Md. Helal Uddin"
       },
       "designation": {
         "en": "Managing Director — Civil Division",
-        "bn": "ম্যানেজিং ডিরেক্টর — সিভিল বিভাগ"
+        "bn": "Managing Director — Civil Division"
       },
       "division": {
         "en": "Civil Engineering Division",
@@ -78,7 +78,7 @@
         "en": "Leads deep piling, RCC foundations, heavy structural concreting, roadways, and civil field supervision teams.",
         "bn": "ডিপ পাইলিং, আরসিসি ফাউন্ডেশন, সুপারস্ট্রাকচার, সড়ক নির্মাণ ও সিভিল সাইট তদারকি দল পরিচালনা করেন।"
       },
-      "image": "",
+      "image": "/uploads/mth-md-md-civil-1796723094120.webp",
       "phone": "",
       "roles": {
         "en": [
@@ -964,5 +964,5 @@
       "bn": "© {year} এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
     }
   },
-  "updatedAt": "2026-12-08T09:40:46.633Z"
+  "updatedAt": "2026-12-08T09:46:25.929Z"
 }
