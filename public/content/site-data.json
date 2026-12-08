@@ -735,7 +735,34 @@
       }
     }
   ],
-  "clientReviews": [],
+  "clientReviews": [
+    {
+      "id": "review-1796723958752",
+      "order": 1,
+      "published": true,
+      "companyName": {
+        "en": "Sample",
+        "bn": "Sample"
+      },
+      "companyLogo": "/uploads/mth-client-logo-review-1796723958752-1796723964585.webp",
+      "reviewerName": {
+        "en": "Akkas",
+        "bn": ""
+      },
+      "reviewerRole": {
+        "en": "Akkas",
+        "bn": ""
+      },
+      "projectName": {
+        "en": "1",
+        "bn": "1"
+      },
+      "comment": {
+        "en": "Great to work with MTH",
+        "bn": "Great to work with MTH"
+      }
+    }
+  ],
   "whyChoosePillars": [
     {
       "id": "integrity",
@@ -964,5 +991,5 @@
       "bn": "© {year} এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
     }
   },
-  "updatedAt": "2026-12-08T09:58:07.541Z"
+  "updatedAt": "2026-12-08T10:00:10.814Z"
 }
