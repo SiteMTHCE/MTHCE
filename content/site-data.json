@@ -99,8 +99,8 @@
       "id": "md-mechanical",
       "order": 2,
       "name": {
-        "en": "Managing Director (Mechanical)",
-        "bn": "ম্যানেজিং ডিরেক্টর (মেকানিক্যাল)"
+        "en": "Md. Moniruzzaman",
+        "bn": "Md. Moniruzzaman"
       },
       "designation": {
         "en": "Managing Director — Mechanical Division",
@@ -118,7 +118,7 @@
         "en": "Oversees structural steel framing erection, MS/HDPE pipeline fabrication, industrial pump stations, and HVAC installation.",
         "bn": "ভারী স্টিল স্ট্রাকচার ইরেকশন, এমএস/এইচডিপিই পাইপলাইন, পাম্প স্টেশন ও এইচভিএসি স্থাপন কার্যক্রম পরিচালনা করেন।"
       },
-      "image": "",
+      "image": "/uploads/mth-md-md-mechanical-1796723233220.webp",
       "phone": "",
       "roles": {
         "en": [
@@ -139,8 +139,8 @@
       "id": "md-electrical",
       "order": 3,
       "name": {
-        "en": "Managing Director (Electrical)",
-        "bn": "ম্যানেজিং ডিরেক্টর (ইলেকট্রিক্যাল)"
+        "en": "MD. TAREQUE HOSSAIN",
+        "bn": "MD. TAREQUE HOSSAIN"
       },
       "designation": {
         "en": "Managing Director — Electrical Division",
@@ -158,7 +158,7 @@
         "en": "Directs industrial switchgear, distribution boards, plant electrical wiring, HVAC power controls, and fire safety compliance.",
         "bn": "ইন্ডাস্ট্রিয়াল সুইচগিয়ার, ডিবি প্যানেল, পাওয়ার ডিস্ট্রিবিউশন এবং ফায়ার সেফটি সিস্টেম বাস্তবায়ন পরিচালনা করেন।"
       },
-      "image": "",
+      "image": "/uploads/mth-md-md-electrical-1796723299014.webp",
       "phone": "",
       "roles": {
         "en": [
@@ -964,5 +964,5 @@
       "bn": "© {year} এমটিএইচ কনস্ট্রাকশন অ্যান্ড ইরেকশন। সর্বস্বত্ব সংরক্ষিত।"
     }
   },
-  "updatedAt": "2026-12-08T09:46:25.929Z"
+  "updatedAt": "2026-12-08T09:48:28.529Z"
 }
