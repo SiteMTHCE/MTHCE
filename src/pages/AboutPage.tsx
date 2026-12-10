@@ -1,10 +1,11 @@
 import {useState} from 'react';
-import {ChevronDown, GraduationCap, Phone, UserCheck} from 'lucide-react';
+import {ChevronDown} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import type {LangCode, SiteData} from '../types/site';
 import {t, UI_LABELS} from '../lib/i18n';
 import {
   ChairmanSection,
+  ManagingDirectorsGrid,
   WhyChooseSection,
   WorkProcessSection,
 } from '../components/ChairmanAndValuesSection';
@@ -214,97 +215,7 @@ export function AboutPage({siteData, lang}: {siteData: SiteData; lang: LangCode}
           <div className="mx-auto h-6 w-px bg-[#C6A449]" aria-hidden="true" />
 
           {/* Managing Directors & Engineering Divisions */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[...(siteData.managingDirectors || [])]
-              .sort((a, b) => a.order - b.order)
-              .map((md, idx) => {
-                const roles =
-                  md.roles?.[lang] && md.roles[lang].length > 0
-                    ? md.roles[lang]
-                    : md.roles?.en || [];
-                return (
-                  <SpotlightCard
-                    key={md.id}
-                    className="flex flex-col border border-[#182B52]/15 bg-[#F6F8FB] p-6"
-                  >
-                    <div className="flex items-start gap-4 border-b border-[#C6A449]/40 pb-4">
-                      {/* Compact MD Portrait (smaller than Chairman portrait) */}
-                      <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-[#182B52]/15 bg-white p-1 shadow-xs">
-                        <span className="pointer-events-none absolute top-0 left-0 z-10 h-3 w-3 border-t-2 border-l-2 border-[#C6A449]" />
-                        <span className="pointer-events-none absolute right-0 bottom-0 z-10 h-3 w-3 border-r-2 border-b-2 border-[#C6A449]" />
-                        {md.image ? (
-                          <img
-                            src={md.image}
-                            alt={`${t(md.name, lang)} — ${t(md.designation, lang)}`}
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                            className="h-full w-full object-cover object-top"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center bg-[#EEF2F8] text-[#182B52]/55">
-                            <UserCheck className="h-6 w-6 text-[#C6A449]" aria-hidden="true" />
-                            <span className="mt-1 font-mono text-[9px] font-bold">
-                              0{idx + 1}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B08F36]">
-                          0{idx + 1} · {t(md.division, lang)}
-                        </span>
-                        <h3 className="mt-1 font-display text-lg font-extrabold leading-snug text-[#182B52]">
-                          {t(md.name, lang)}
-                        </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#525B68]">
-                          {t(md.designation, lang)}
-                        </p>
-                      </div>
-                    </div>
-
-                    {(t(md.qualification, lang) || t(md.biography, lang) || md.phone) && (
-                      <div className="mt-4 space-y-2.5 border-b border-[#182B52]/10 pb-4">
-                        {t(md.qualification, lang) && (
-                          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#182B52]">
-                            <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#C6A449]" aria-hidden="true" />
-                            <span>{t(md.qualification, lang)}</span>
-                          </div>
-                        )}
-                        {t(md.biography, lang) && (
-                          <p className="text-xs leading-relaxed text-[#525B68]">
-                            {t(md.biography, lang)}
-                          </p>
-                        )}
-                        {md.phone && md.phone.trim() !== '' && (
-                          <a
-                            href={`tel:${md.phone.replace(/[^+\d]/g, '')}`}
-                            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tabular-nums text-[#182B52] hover:text-[#B08F36]"
-                          >
-                            <Phone className="h-3.5 w-3.5 text-[#C6A449]" aria-hidden="true" />
-                            <span>{md.phone}</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-
-                    {roles.length > 0 && (
-                      <ul className="mt-4 space-y-2">
-                        {roles.map((role) => (
-                          <li
-                            key={role}
-                            className="flex items-center gap-2.5 border border-[#182B52]/10 bg-white px-4 py-2 text-xs font-semibold text-[#222831] sm:text-sm"
-                          >
-                            <span className="h-2 w-2 shrink-0 bg-[#C6A449]" aria-hidden="true" />
-                            <span>{role}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </SpotlightCard>
-                );
-              })}
-          </div>
+          <ManagingDirectorsGrid siteData={siteData} lang={lang} />
         </div>
       </section>
 

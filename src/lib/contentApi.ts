@@ -11,6 +11,9 @@ export function normalizeSiteData(raw: SiteData): SiteData {
     homepage: {
       ...fallback.homepage,
       ...raw.homepage,
+      heroBackgroundImages: Array.isArray(raw.homepage?.heroBackgroundImages)
+        ? raw.homepage.heroBackgroundImages.filter((url): url is string => typeof url === 'string')
+        : fallback.homepage.heroBackgroundImages || [],
       ongoingProjectsSectionTitle:
         raw.homepage?.ongoingProjectsSectionTitle ||
         fallback.homepage.ongoingProjectsSectionTitle || {

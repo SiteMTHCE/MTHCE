@@ -49,6 +49,7 @@ export interface ManagingDirectorEntry {
   biography: LocalizedText;
   image: string;
   phone: string;
+  email?: string;
   roles: {
     en: string[];
     bn: string[];
@@ -124,6 +125,7 @@ export interface SiteData {
     heroHeadline: LocalizedText;
     heroSubheadline: LocalizedText;
     heroBackgroundImage: string;
+    heroBackgroundImages?: string[];
     heroPrimaryCtaText: LocalizedText;
     heroPrimaryCtaLink: string;
     heroSecondaryCtaText: LocalizedText;

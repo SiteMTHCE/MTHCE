@@ -20,7 +20,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   ExternalLink,
-  Download,
+  Users,
   ArrowLeft,
   Loader2,
   Quote,
@@ -49,6 +49,7 @@ type AdminTab =
   | 'dashboard'
   | 'company'
   | 'chairman'
+  | 'directors'
   | 'services'
   | 'projects'
   | 'reviews'
@@ -61,7 +62,8 @@ type AdminTab =
 const SIDEBAR_ITEMS: Array<{id: AdminTab; label: string; icon: typeof LayoutDashboard}> = [
   {id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard},
   {id: 'company', label: 'Company Info', icon: Building2},
-  {id: 'chairman', label: 'Chairman & Organogram', icon: UserCheck},
+  {id: 'chairman', label: 'Chairman Profile', icon: UserCheck},
+  {id: 'directors', label: 'Managing Directors', icon: Users},
   {id: 'services', label: 'Services', icon: Wrench},
   {id: 'projects', label: 'Projects (Done & Ongoing)', icon: FolderKanban},
   {id: 'reviews', label: 'Client Reviews', icon: Quote},
@@ -166,16 +168,6 @@ export function AdminPage({
       commitUrl: result.commitUrl,
       deploymentNotice: result.deploymentNotice,
     });
-  };
-
-  const handleExportBackupJson = () => {
-    const blob = new Blob([JSON.stringify(draft, null, 2)], {type: 'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'site-data.json';
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   /* Loading session state */
@@ -361,6 +353,7 @@ export function AdminPage({
       biography: {en: 'Division leadership and site execution oversight.', bn: 'বিভাগীয় নেতৃত্ব ও সাইট বাস্তবায়ন তদারকি।'},
       image: '',
       phone: '',
+      email: '',
       roles: {en: ['Project Engineer', 'Site Engineer'], bn: ['প্রজেক্ট ইঞ্জিনিয়ার', 'সাইট ইঞ্জিনিয়ার']},
     };
     updateDraft((prev) => ({
@@ -468,16 +461,6 @@ export function AdminPage({
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               <span>{saving ? 'Committing to GitHub...' : 'Save & Publish'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleExportBackupJson}
-              title="Download site-data.json backup"
-              className="inline-flex items-center gap-1.5 border border-[#101D3B]/15 bg-white px-3 py-2 text-xs font-semibold text-[#101D3B] hover:border-[#C6A449]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Backup JSON</span>
             </button>
 
             <button
@@ -614,7 +597,14 @@ export function AdminPage({
                     onClick={() => setActiveTab('chairman')}
                     className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
                   >
-                    Chairman &amp; Managing Directors
+                    Edit Chairman Profile
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('directors')}
+                    className="border border-[#101D3B]/20 bg-white px-4 py-2 text-xs font-semibold hover:border-[#C6A449]"
+                  >
+                    Manage Managing Directors ({sortedMds.length})
                   </button>
                   <button
                     type="button"
@@ -748,14 +738,30 @@ export function AdminPage({
             </div>
           )}
 
-          {/* C. Chairman Profile & Company Organogram (Managing Directors) */}
+          {/* C. Chairman Profile */}
           {activeTab === 'chairman' && (
-            <div className="space-y-8">
-              <div className="space-y-5">
-                <h2 className="font-display text-xl font-bold text-[#101D3B]">Chairman Profile</h2>
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-display text-xl font-bold text-[#101D3B]">Chairman Profile</h2>
+                  <p className="text-xs text-[#525B68]">
+                    Update the Chairman portrait, credentials, message, and direct phone number.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('directors')}
+                  className="inline-flex items-center gap-1.5 border border-[#101D3B]/20 bg-[#F5F6F8] px-3.5 py-2 text-xs font-semibold text-[#101D3B] hover:border-[#C6A449]"
+                >
+                  <Users className="h-3.5 w-3.5 text-[#C6A449]" />
+                  <span>Manage Managing Directors ({sortedMds.length})</span>
+                </button>
+              </div>
 
+              <div className="space-y-5">
                 <ImageUploadField
                   label="Chairman Portrait"
+                  suggestedSize="800 × 1000 px (4:5 portrait)"
                   imageUrl={draft.chairman.image}
                   uploadLabel="chairman-portrait"
                   onChangeUrl={(image) =>
@@ -805,161 +811,166 @@ export function AdminPage({
                   />
                 </div>
               </div>
+            </div>
+          )}
 
-              {/* Managing Directors in Company Organogram */}
-              <div className="space-y-5 border-t border-[#101D3B]/15 pt-8">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-[#101D3B]">
-                      Company Organogram — Managing Directors ({sortedMds.length})
-                    </h3>
-                    <p className="text-xs text-[#525B68]">
-                      Upload Managing Director portraits and edit division details displayed in the About Page Organogram.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={addManagingDirector}
-                    className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Add Managing Director</span>
-                  </button>
+          {/* C2. Managing Directors (Organogram & Leadership Details) */}
+          {activeTab === 'directors' && (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-display text-xl font-bold text-[#101D3B]">
+                    Managing Directors — Details &amp; Organogram ({sortedMds.length})
+                  </h2>
+                  <p className="text-xs text-[#525B68]">
+                    Add or edit Managing Directors&apos; portraits, qualifications, biographies, contact details, and engineering teams. Shown on the Home, Chairman, and About Organogram pages.
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={addManagingDirector}
+                  className="inline-flex items-center gap-1.5 bg-[#101D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Managing Director</span>
+                </button>
+              </div>
 
-                <div className="space-y-6">
-                  {sortedMds.map((md, idx) => (
-                    <div key={md.id} className="space-y-4 border border-[#101D3B]/15 p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
-                        <div className="flex items-center gap-3">
-                          <span className="bg-[#101D3B] px-2.5 py-1 font-mono text-xs font-bold text-[#C6A449]">
-                            MD #{idx + 1}
-                          </span>
-                          <span className="font-display text-base font-bold text-[#101D3B]">
-                            {md.name.en}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => moveManagingDirector(idx, -1)}
-                            disabled={idx === 0}
-                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
-                            aria-label="Move up"
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => moveManagingDirector(idx, 1)}
-                            disabled={idx === sortedMds.length - 1}
-                            className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
-                            aria-label="Move down"
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateDraft((p) => ({
-                                ...p,
-                                managingDirectors: (p.managingDirectors || []).filter(
-                                  (m) => m.id !== md.id,
-                                ),
-                              }))
-                            }
-                            className="border border-red-200 bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
-                            aria-label="Delete Managing Director"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+              <div className="space-y-6">
+                {sortedMds.map((md, idx) => (
+                  <div key={md.id} className="space-y-4 border border-[#101D3B]/15 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
+                      <div className="flex items-center gap-3">
+                        <span className="bg-[#101D3B] px-2.5 py-1 font-mono text-xs font-bold text-[#C6A449]">
+                          MD #{idx + 1}
+                        </span>
+                        <span className="font-display text-base font-bold text-[#101D3B]">
+                          {md.name.en}
+                        </span>
                       </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => moveManagingDirector(idx, -1)}
+                          disabled={idx === 0}
+                          className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                          aria-label="Move up"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveManagingDirector(idx, 1)}
+                          disabled={idx === sortedMds.length - 1}
+                          className="border border-[#101D3B]/15 p-1.5 disabled:opacity-30"
+                          aria-label="Move down"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).filter(
+                                (m) => m.id !== md.id,
+                              ),
+                            }))
+                          }
+                          className="border border-red-200 bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
+                          aria-label="Delete Managing Director"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
 
-                      <ImageUploadField
-                        label="Managing Director Portrait (Displayed smaller than Chairman)"
-                        imageUrl={md.image}
-                        uploadLabel={`md-${md.id}`}
-                        allowRemove={Boolean(md.image)}
-                        onChangeUrl={(image) =>
+                    <ImageUploadField
+                      label="Managing Director Portrait (Displayed smaller than Chairman)"
+                      suggestedSize="500 × 600 px (4:5 portrait, smaller frame than Chairman)"
+                      imageUrl={md.image}
+                      uploadLabel={`md-${md.id}`}
+                      allowRemove={Boolean(md.image)}
+                      onChangeUrl={(image) =>
+                        updateDraft((p) => ({
+                          ...p,
+                          managingDirectors: (p.managingDirectors || []).map((m) =>
+                            m.id === md.id ? {...m, image} : m,
+                          ),
+                        }))
+                      }
+                    />
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <LocalizedInput
+                        label="Full Name"
+                        value={md.name}
+                        onChange={(name) =>
                           updateDraft((p) => ({
                             ...p,
                             managingDirectors: (p.managingDirectors || []).map((m) =>
-                              m.id === md.id ? {...m, image} : m,
+                              m.id === md.id ? {...m, name} : m,
                             ),
                           }))
                         }
                       />
-
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <LocalizedInput
-                          label="Full Name"
-                          value={md.name}
-                          onChange={(name) =>
-                            updateDraft((p) => ({
-                              ...p,
-                              managingDirectors: (p.managingDirectors || []).map((m) =>
-                                m.id === md.id ? {...m, name} : m,
-                              ),
-                            }))
-                          }
-                        />
-                        <LocalizedInput
-                          label="Designation"
-                          value={md.designation}
-                          onChange={(designation) =>
-                            updateDraft((p) => ({
-                              ...p,
-                              managingDirectors: (p.managingDirectors || []).map((m) =>
-                                m.id === md.id ? {...m, designation} : m,
-                              ),
-                            }))
-                          }
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <LocalizedInput
-                          label="Engineering Division"
-                          value={md.division}
-                          onChange={(division) =>
-                            updateDraft((p) => ({
-                              ...p,
-                              managingDirectors: (p.managingDirectors || []).map((m) =>
-                                m.id === md.id ? {...m, division} : m,
-                              ),
-                            }))
-                          }
-                        />
-                        <LocalizedInput
-                          label="Qualification / Expertise"
-                          value={md.qualification}
-                          onChange={(qualification) =>
-                            updateDraft((p) => ({
-                              ...p,
-                              managingDirectors: (p.managingDirectors || []).map((m) =>
-                                m.id === md.id ? {...m, qualification} : m,
-                              ),
-                            }))
-                          }
-                        />
-                      </div>
-
-                      <LocalizedTextarea
-                        label="Biography / Responsibility Details"
-                        rows={2}
-                        value={md.biography}
-                        onChange={(biography) =>
+                      <LocalizedInput
+                        label="Designation"
+                        value={md.designation}
+                        onChange={(designation) =>
                           updateDraft((p) => ({
                             ...p,
                             managingDirectors: (p.managingDirectors || []).map((m) =>
-                              m.id === md.id ? {...m, biography} : m,
+                              m.id === md.id ? {...m, designation} : m,
                             ),
                           }))
                         }
                       />
+                    </div>
 
-                      <div className="border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <LocalizedInput
+                        label="Engineering Division"
+                        value={md.division}
+                        onChange={(division) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            managingDirectors: (p.managingDirectors || []).map((m) =>
+                              m.id === md.id ? {...m, division} : m,
+                            ),
+                          }))
+                        }
+                      />
+                      <LocalizedInput
+                        label="Qualification / Expertise"
+                        value={md.qualification}
+                        onChange={(qualification) =>
+                          updateDraft((p) => ({
+                            ...p,
+                            managingDirectors: (p.managingDirectors || []).map((m) =>
+                              m.id === md.id ? {...m, qualification} : m,
+                            ),
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <LocalizedTextarea
+                      label="Full Biography / Profile Details & Responsibilities"
+                      rows={4}
+                      value={md.biography}
+                      onChange={(biography) =>
+                        updateDraft((p) => ({
+                          ...p,
+                          managingDirectors: (p.managingDirectors || []).map((m) =>
+                            m.id === md.id ? {...m, biography} : m,
+                          ),
+                        }))
+                      }
+                    />
+
+                    <div className="grid grid-cols-1 gap-4 border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5 sm:grid-cols-2">
+                      <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
                           Direct Phone (Optional)
                         </label>
@@ -975,59 +986,78 @@ export function AdminPage({
                             }))
                           }
                           placeholder="+8801XXXXXXXXX"
-                          className="mt-1.5 w-full max-w-sm border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
+                          className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
                         />
                       </div>
-
-                      <div className="grid grid-cols-1 gap-4 border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5 sm:grid-cols-2">
-                        <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
-                            Team Roles Under MD (EN — one per line)
-                          </label>
-                          <textarea
-                            rows={3}
-                            value={md.roles.en.join('\n')}
-                            onChange={(e) => {
-                              const lines = e.target.value
-                                .split('\n')
-                                .map((l) => l.trim())
-                                .filter(Boolean);
-                              updateDraft((p) => ({
-                                ...p,
-                                managingDirectors: (p.managingDirectors || []).map((m) =>
-                                  m.id === md.id ? {...m, roles: {...m.roles, en: lines}} : m,
-                                ),
-                              }));
-                            }}
-                            className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
-                            Team Roles Under MD (BN — প্রতি লাইনে একটি)
-                          </label>
-                          <textarea
-                            rows={3}
-                            value={md.roles.bn.join('\n')}
-                            onChange={(e) => {
-                              const lines = e.target.value
-                                .split('\n')
-                                .map((l) => l.trim())
-                                .filter(Boolean);
-                              updateDraft((p) => ({
-                                ...p,
-                                managingDirectors: (p.managingDirectors || []).map((m) =>
-                                  m.id === md.id ? {...m, roles: {...m.roles, bn: lines}} : m,
-                                ),
-                              }));
-                            }}
-                            className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
-                          />
-                        </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
+                          Direct Email (Optional)
+                        </label>
+                        <input
+                          type="email"
+                          value={md.email || ''}
+                          onChange={(e) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, email: e.target.value} : m,
+                              ),
+                            }))
+                          }
+                          placeholder="director@mthce.com"
+                          className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-sm focus:border-[#C6A449] focus:outline-none"
+                        />
                       </div>
                     </div>
-                  ))}
-                </div>
+
+                    <div className="grid grid-cols-1 gap-4 border border-[#101D3B]/10 bg-[#F5F6F8]/60 p-3.5 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
+                          Team Roles Under MD (EN — one per line)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={md.roles.en.join('\n')}
+                          onChange={(e) => {
+                            const lines = e.target.value
+                              .split('\n')
+                              .map((l) => l.trim())
+                              .filter(Boolean);
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, roles: {...m.roles, en: lines}} : m,
+                              ),
+                            }));
+                          }}
+                          className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#101D3B]">
+                          Team Roles Under MD (BN — প্রতি লাইনে একটি)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={md.roles.bn.join('\n')}
+                          onChange={(e) => {
+                            const lines = e.target.value
+                              .split('\n')
+                              .map((l) => l.trim())
+                              .filter(Boolean);
+                            updateDraft((p) => ({
+                              ...p,
+                              managingDirectors: (p.managingDirectors || []).map((m) =>
+                                m.id === md.id ? {...m, roles: {...m.roles, bn: lines}} : m,
+                              ),
+                            }));
+                          }}
+                          className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 text-xs focus:border-[#C6A449] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -1120,6 +1150,7 @@ export function AdminPage({
 
                     <ImageUploadField
                       label="Service Photo"
+                      suggestedSize="1200 × 800 px (3:2 landscape)"
                       imageUrl={srv.image}
                       uploadLabel={`service-${srv.id}`}
                       onChangeUrl={(image) =>
@@ -1526,6 +1557,7 @@ export function AdminPage({
                         <ImageUploadField
                           key={`${proj.id}-img-${imgIdx}`}
                           label={`Image #${imgIdx + 1}`}
+                          suggestedSize="1280 × 800 px (16:10 landscape)"
                           imageUrl={imgUrl}
                           uploadLabel={`project-${proj.id}-${imgIdx + 1}`}
                           allowRemove={proj.images.length > 1}
@@ -1659,6 +1691,7 @@ export function AdminPage({
 
                       <ImageUploadField
                         label="Client Company Logo"
+                        suggestedSize="400 × 200 px (2:1 horizontal transparent PNG or WebP)"
                         imageUrl={rev.companyLogo}
                         uploadLabel={`client-logo-${rev.id}`}
                         allowRemove={Boolean(rev.companyLogo)}
@@ -1819,6 +1852,26 @@ export function AdminPage({
                     className="mt-1.5 w-full border border-[#101D3B]/20 bg-white px-3 py-2 font-mono text-xs focus:border-[#C6A449] focus:outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border border-[#101D3B]/12 bg-[#F5F6F8] p-4">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#101D3B]">
+                    Hero Background Slow-Motion Photo Reel
+                  </div>
+                  <p className="mt-1 text-xs text-[#525B68]">
+                    {(draft.homepage.heroBackgroundImages || []).filter(Boolean).length > 0
+                      ? `Currently playing ${(draft.homepage.heroBackgroundImages || []).filter(Boolean).length} custom curated photos in the Hero background.`
+                      : 'Auto mode active: Hero background automatically cycles through all site photos (Projects, Services & About).'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('media')}
+                  className="border border-[#101D3B]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#101D3B] hover:border-[#C6A449]"
+                >
+                  Edit Hero Background Photos →
+                </button>
               </div>
 
               {/* Section Titles & Subtitles */}
@@ -2154,6 +2207,7 @@ export function AdminPage({
 
               <ImageUploadField
                 label="Company Logo"
+                suggestedSize="400 × 400 px (1:1 square transparent PNG or WebP)"
                 imageUrl={draft.settings.logoUrl}
                 uploadLabel="mth-logo"
                 onChangeUrl={(logoUrl) =>
@@ -2161,20 +2215,188 @@ export function AdminPage({
                 }
               />
 
-              <ImageUploadField
-                label="Hero Background Image"
-                imageUrl={draft.homepage.heroBackgroundImage}
-                uploadLabel="hero-background"
-                onChangeUrl={(heroBackgroundImage) =>
-                  updateDraft((p) => ({
-                    ...p,
-                    homepage: {...p.homepage, heroBackgroundImage},
-                  }))
-                }
-              />
+              {/* Hero Background Slow-Motion Video-Style Slideshow Photos */}
+              <div className="space-y-4 border border-[#101D3B]/15 bg-white p-4 sm:p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#101D3B]/10 pb-3">
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[#101D3B]">
+                      Hero Background Slow-Motion Photo Reel ({(draft.homepage.heroBackgroundImages || []).length})
+                    </h3>
+                    <p className="mt-1 text-xs text-[#525B68]">
+                      {(draft.homepage.heroBackgroundImages || []).filter(Boolean).length > 0
+                        ? 'Hero background plays this custom photo list in slow-motion crossfade sequence.'
+                        : 'Auto mode active: when this list is empty, the Hero automatically plays all published Project, Service & About photos from your site.'}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const collected: string[] = [];
+                        const addUrl = (u?: string) => {
+                          const clean = (u || '').trim();
+                          if (clean && !collected.includes(clean)) collected.push(clean);
+                        };
+                        addUrl(draft.homepage.heroBackgroundImage);
+                        addUrl(draft.homepage.aboutImage);
+                        draft.projects
+                          .filter((pr) => pr.published)
+                          .forEach((pr) => (pr.images || []).forEach(addUrl));
+                        draft.services
+                          .filter((sr) => sr.published)
+                          .forEach((sr) => addUrl(sr.image));
+                        updateDraft((p) => ({
+                          ...p,
+                          homepage: {...p.homepage, heroBackgroundImages: collected},
+                        }));
+                      }}
+                      className="border border-[#101D3B]/20 bg-[#F5F6F8] px-3 py-1.5 text-xs font-semibold text-[#101D3B] hover:border-[#C6A449]"
+                    >
+                      Load All Site Photos
+                    </button>
+
+                    {(draft.homepage.heroBackgroundImages || []).length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateDraft((p) => ({
+                            ...p,
+                            homepage: {...p.homepage, heroBackgroundImages: []},
+                          }))
+                        }
+                        className="border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                      >
+                        Use Auto Site Photos
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateDraft((p) => ({
+                          ...p,
+                          homepage: {
+                            ...p.homepage,
+                            heroBackgroundImages: [
+                              ...(p.homepage.heroBackgroundImages || []),
+                              '',
+                            ],
+                          },
+                        }))
+                      }
+                      className="inline-flex items-center gap-1 bg-[#101D3B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#C6A449] hover:text-[#101D3B]"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Add Hero Photo</span>
+                    </button>
+                  </div>
+                </div>
+
+                {(draft.homepage.heroBackgroundImages || []).length > 0 && (
+                  <div className="space-y-4">
+                    {(draft.homepage.heroBackgroundImages || []).map((bgUrl, bgIdx, arr) => (
+                      <div key={`hero-bg-${bgIdx}`} className="space-y-2 border border-[#101D3B]/12 bg-[#F5F6F8]/40 p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-bold text-[#101D3B]">
+                            Slide #{String(bgIdx + 1).padStart(2, '0')}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={bgIdx === 0}
+                              onClick={() =>
+                                updateDraft((p) => {
+                                  const next = [...(p.homepage.heroBackgroundImages || [])];
+                                  [next[bgIdx], next[bgIdx - 1]] = [next[bgIdx - 1], next[bgIdx]];
+                                  return {...p, homepage: {...p.homepage, heroBackgroundImages: next}};
+                                })
+                              }
+                              className="border border-[#101D3B]/15 bg-white p-1 disabled:opacity-30"
+                              aria-label="Move slide up"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={bgIdx === arr.length - 1}
+                              onClick={() =>
+                                updateDraft((p) => {
+                                  const next = [...(p.homepage.heroBackgroundImages || [])];
+                                  [next[bgIdx], next[bgIdx + 1]] = [next[bgIdx + 1], next[bgIdx]];
+                                  return {...p, homepage: {...p.homepage, heroBackgroundImages: next}};
+                                })
+                              }
+                              className="border border-[#101D3B]/15 bg-white p-1 disabled:opacity-30"
+                              aria-label="Move slide down"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateDraft((p) => ({
+                                  ...p,
+                                  homepage: {
+                                    ...p.homepage,
+                                    heroBackgroundImages: (p.homepage.heroBackgroundImages || []).filter(
+                                      (_, i) => i !== bgIdx,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="border border-red-200 bg-red-50 p-1 text-red-700 hover:bg-red-100"
+                              aria-label="Remove slide"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <ImageUploadField
+                          label={`Hero Slideshow Photo #${bgIdx + 1}`}
+                          suggestedSize="1920 × 1080 px (16:9 widescreen landscape)"
+                          imageUrl={bgUrl}
+                          uploadLabel={`hero-slide-${bgIdx + 1}`}
+                          onChangeUrl={(nextUrl) =>
+                            updateDraft((p) => {
+                              const nextList = (p.homepage.heroBackgroundImages || []).map((u, i) =>
+                                i === bgIdx ? nextUrl : u,
+                              );
+                              return {
+                                ...p,
+                                homepage: {
+                                  ...p.homepage,
+                                  heroBackgroundImages: nextList,
+                                  heroBackgroundImage:
+                                    bgIdx === 0 && nextUrl ? nextUrl : p.homepage.heroBackgroundImage,
+                                },
+                              };
+                            })
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <ImageUploadField
+                  label="Primary Fallback Hero Background Image"
+                  suggestedSize="1920 × 1080 px (16:9 widescreen landscape)"
+                  imageUrl={draft.homepage.heroBackgroundImage}
+                  uploadLabel="hero-background"
+                  onChangeUrl={(heroBackgroundImage) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      homepage: {...p.homepage, heroBackgroundImage},
+                    }))
+                  }
+                />
+              </div>
 
               <ImageUploadField
                 label="About Section Image"
+                suggestedSize="1200 × 825 px (16:11 landscape)"
                 imageUrl={draft.homepage.aboutImage}
                 uploadLabel="about-section"
                 onChangeUrl={(aboutImage) =>
@@ -2184,6 +2406,7 @@ export function AdminPage({
 
               <ImageUploadField
                 label="Chairman Portrait"
+                suggestedSize="800 × 1000 px (4:5 portrait)"
                 imageUrl={draft.chairman.image}
                 uploadLabel="chairman-portrait"
                 onChangeUrl={(image) =>
@@ -2193,6 +2416,7 @@ export function AdminPage({
 
               <ImageUploadField
                 label="Browser Favicon"
+                suggestedSize="256 × 256 px (1:1 square PNG or WebP)"
                 imageUrl={draft.settings.faviconUrl}
                 uploadLabel="favicon"
                 onChangeUrl={(faviconUrl) =>
@@ -2202,6 +2426,7 @@ export function AdminPage({
 
               <ImageUploadField
                 label="Open Graph Social Share Image"
+                suggestedSize="1200 × 630 px (1.91:1 social preview card)"
                 imageUrl={draft.seo.ogImage}
                 uploadLabel="og-share"
                 onChangeUrl={(ogImage) =>

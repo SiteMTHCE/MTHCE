@@ -1,6 +1,11 @@
 import type {LangCode, SiteData} from '../types/site';
 import {t, UI_LABELS} from '../lib/i18n';
-import {ChairmanSection, WhyChooseSection, ContactCtaSection} from '../components/ChairmanAndValuesSection';
+import {
+  ChairmanSection,
+  ManagingDirectorsSection,
+  WhyChooseSection,
+  ContactCtaSection,
+} from '../components/ChairmanAndValuesSection';
 import {BubbleHeading, RevealBlock} from '../components/MotionPrimitives';
 
 export function ChairmanPage({
@@ -39,6 +44,7 @@ export function ChairmanPage({
       </section>
 
       <ChairmanSection siteData={siteData} lang={lang} />
+      <ManagingDirectorsSection siteData={siteData} lang={lang} />
       <WhyChooseSection siteData={siteData} lang={lang} />
       <ContactCtaSection siteData={siteData} lang={lang} onOpenQuote={onOpenQuote} />
     </>

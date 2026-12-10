@@ -10,6 +10,7 @@ import {ClientReviewsSection} from '../components/ClientReviewsSection';
 import {
   WhyChooseSection,
   ChairmanSection,
+  ManagingDirectorsSection,
   WorkProcessSection,
   ContactCtaSection,
 } from '../components/ChairmanAndValuesSection';
@@ -200,9 +201,12 @@ export function HomePage({
       {/* G. Why Choose MTH */}
       {vis.whyChoose && <WhyChooseSection siteData={siteData} lang={lang} />}
 
-      {/* H. Chairman Profile */}
+      {/* H. Chairman Profile & Managing Directors */}
       {vis.chairman && (
-        <ChairmanSection siteData={siteData} lang={lang} onNavigate={onNavigate} />
+        <>
+          <ChairmanSection siteData={siteData} lang={lang} onNavigate={onNavigate} />
+          <ManagingDirectorsSection siteData={siteData} lang={lang} />
+        </>
       )}
 
       {/* I. Work Process */}

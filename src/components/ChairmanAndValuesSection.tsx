@@ -12,6 +12,7 @@ import {
   Mail,
   ArrowRight,
   ChevronRight,
+  UserCheck,
 } from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import type {LangCode, SiteData} from '../types/site';
@@ -502,6 +503,175 @@ export function ContactCtaSection({siteData, lang, onOpenQuote}: ContactCtaSecti
             </div>
           </SpotlightCard>
         </RevealBlock>
+      </div>
+    </section>
+  );
+}
+
+export function ManagingDirectorsGrid({
+  siteData,
+  lang,
+}: {
+  siteData: SiteData;
+  lang: LangCode;
+}) {
+  const directors = [...(siteData.managingDirectors || [])].sort(
+    (a, b) => a.order - b.order,
+  );
+  if (directors.length === 0) return null;
+
+  return (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {directors.map((md, idx) => {
+        const roles =
+          md.roles?.[lang] && md.roles[lang].length > 0
+            ? md.roles[lang]
+            : md.roles?.en || [];
+        const hasEmail = Boolean(md.email && md.email.trim() !== '');
+        const hasPhone = Boolean(md.phone && md.phone.trim() !== '');
+        return (
+          <SpotlightCard
+            key={md.id}
+            className="flex flex-col border border-[#182B52]/15 bg-[#F6F8FB] p-6"
+          >
+            <div className="flex items-start gap-4 border-b border-[#C6A449]/40 pb-4">
+              {/* Compact MD Portrait (smaller than Chairman portrait) */}
+              <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-[#182B52]/15 bg-white p-1 shadow-xs">
+                <span className="pointer-events-none absolute top-0 left-0 z-10 h-3 w-3 border-t-2 border-l-2 border-[#C6A449]" />
+                <span className="pointer-events-none absolute right-0 bottom-0 z-10 h-3 w-3 border-r-2 border-b-2 border-[#C6A449]" />
+                {md.image ? (
+                  <img
+                    src={md.image}
+                    alt={`${t(md.name, lang)} — ${t(md.designation, lang)}`}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-[#EEF2F8] text-[#182B52]/55">
+                    <UserCheck className="h-6 w-6 text-[#C6A449]" aria-hidden="true" />
+                    <span className="mt-1 font-mono text-[9px] font-bold">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B08F36]">
+                  0{idx + 1} · {t(md.division, lang)}
+                </span>
+                <h3 className="mt-1 font-display text-lg font-extrabold leading-snug text-[#182B52]">
+                  {t(md.name, lang)}
+                </h3>
+                <p className="mt-0.5 text-xs font-semibold text-[#525B68]">
+                  {t(md.designation, lang)}
+                </p>
+              </div>
+            </div>
+
+            {(t(md.qualification, lang) || t(md.biography, lang) || hasPhone || hasEmail) && (
+              <div className="mt-4 space-y-2.5 border-b border-[#182B52]/10 pb-4">
+                {t(md.qualification, lang) && (
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#182B52]">
+                    <GraduationCap
+                      className="h-3.5 w-3.5 shrink-0 text-[#C6A449]"
+                      aria-hidden="true"
+                    />
+                    <span>{t(md.qualification, lang)}</span>
+                  </div>
+                )}
+                {t(md.biography, lang) && (
+                  <p className="whitespace-pre-line text-xs leading-relaxed text-[#525B68]">
+                    {t(md.biography, lang)}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  {hasPhone && (
+                    <a
+                      href={`tel:${md.phone.replace(/[^+\d]/g, '')}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tabular-nums text-[#182B52] hover:text-[#B08F36]"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#C6A449]" aria-hidden="true" />
+                      <span>{md.phone}</span>
+                    </a>
+                  )}
+                  {hasEmail && (
+                    <a
+                      href={`mailto:${md.email!.trim()}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#182B52] hover:text-[#B08F36]"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#C6A449]" aria-hidden="true" />
+                      <span>{md.email}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {roles.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {roles.map((role) => (
+                  <li
+                    key={role}
+                    className="flex items-center gap-2.5 border border-[#182B52]/10 bg-white px-4 py-2 text-xs font-semibold text-[#222831] sm:text-sm"
+                  >
+                    <span className="h-2 w-2 shrink-0 bg-[#C6A449]" aria-hidden="true" />
+                    <span>{role}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SpotlightCard>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ManagingDirectorsSection({
+  siteData,
+  lang,
+}: {
+  siteData: SiteData;
+  lang: LangCode;
+}) {
+  if (!siteData.managingDirectors || siteData.managingDirectors.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      id="managing-directors"
+      className="border-b border-[#182B52]/10 bg-white py-16 lg:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <RevealBlock className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#C6A449]" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B08F36]">
+                {lang === 'bn' ? 'বিভাগীয় নেতৃত্ব' : 'Board of Managing Directors'}
+              </p>
+            </div>
+            <BubbleHeading
+              as="h2"
+              className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#182B52] sm:text-3xl"
+            >
+              {lang === 'bn' ? 'ম্যানেজিং ডিরেক্টরবৃন্দ ও' : 'Managing Directors &'}{' '}
+              <span className="font-serif italic font-semibold text-[#B08F36]">
+                {lang === 'bn' ? 'প্রকৌশল বিভাগ' : 'Engineering Leadership'}
+              </span>
+            </BubbleHeading>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#525B68]">
+            {lang === 'bn'
+              ? 'সিভিল, মেকানিক্যাল এবং ইলেকট্রিক্যাল বিভাগের পরিচালন ও সাইট বাস্তবায়নের দায়িত্বপ্রাপ্ত নেতৃত্ব।'
+              : 'Division heads directing civil, mechanical, and electrical operations and field engineering execution.'}
+          </p>
+        </RevealBlock>
+
+        <ManagingDirectorsGrid siteData={siteData} lang={lang} />
       </div>
     </section>
   );

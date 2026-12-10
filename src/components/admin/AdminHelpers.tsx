@@ -90,12 +90,14 @@ export function ImageUploadField({
   uploadLabel,
   onChangeUrl,
   allowRemove = false,
+  suggestedSize = '1200 × 800 px (recommended max 1600px)',
 }: {
   label: string;
   imageUrl: string;
   uploadLabel: string;
   onChangeUrl: (nextUrl: string) => void;
   allowRemove?: boolean;
+  suggestedSize?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -138,10 +140,15 @@ export function ImageUploadField({
 
   return (
     <div className="border border-[#101D3B]/12 bg-[#F5F6F8] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#101D3B]">
-          {label}
-        </span>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span className="block text-xs font-bold uppercase tracking-wider text-[#101D3B]">
+            {label}
+          </span>
+          <span className="mt-1 block font-mono text-[11px] font-medium text-[#B08F36]">
+            Suggested Size: {suggestedSize}
+          </span>
+        </div>
 
         <div className="flex items-center gap-2">
           <input
