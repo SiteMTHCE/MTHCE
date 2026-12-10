@@ -248,23 +248,12 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                 x: {duration: 8.5, ease: 'linear'},
                 y: {duration: 8.5, ease: 'linear'},
               }}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover brightness-[1.06] contrast-[1.05]"
             />
           </AnimatePresence>
 
-          {/* Architectural Dark-Navy Contrast Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B152C]/92 via-[#122244]/80 to-[#182B52]/58" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B152C]/75 via-transparent to-[#0B152C]/35" />
-
-          {/* Ultra-Subtle Architectural Grid Overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.16]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-            }}
-          />
+          {/* Clean Directional Contrast Scrim: keeps text sharp on left while leaving photo vivid */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B152C]/60 via-[#0F1B35]/35 to-[#0B152C]/65 sm:bg-gradient-to-r sm:from-[#0B152C]/72 sm:via-[#101D3B]/36 sm:to-transparent" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 pt-6 pb-10 sm:pt-8 sm:pb-12 lg:px-10 lg:pt-10 lg:pb-14">
@@ -300,11 +289,11 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                     animate={{opacity: 1, y: 0}}
                     exit={{opacity: 0, y: -12}}
                     transition={{duration: 0.52, ease: HERO_EASE}}
-                    className="font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-extrabold leading-[1.14] tracking-[-0.02em] text-white text-balance drop-shadow-sm"
+                    className="font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-extrabold leading-[1.14] tracking-[-0.02em] text-white text-balance [text-shadow:0_2px_18px_rgba(7,14,32,0.85)]"
                   >
                     <span>{currentHeadline.prefix} </span>
                     {currentHeadline.italic && (
-                      <span className="block font-serif text-[1.12em] font-semibold italic tracking-normal text-[#E5C66E]">
+                      <span className="block font-serif text-[1.12em] font-semibold italic tracking-normal text-[#F0D17B]">
                         {currentHeadline.italic}
                       </span>
                     )}
@@ -312,7 +301,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                 </AnimatePresence>
               </div>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 [text-shadow:0_1px_12px_rgba(7,14,32,0.85)] sm:text-lg">
                 {t(homepage.heroSubheadline, lang)}
               </p>
             </motion.div>
@@ -339,7 +328,7 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
               <a
                 href={homepage.heroSecondaryCtaLink}
                 onClick={(e) => handleNav(e, homepage.heroSecondaryCtaLink)}
-                className="inline-flex items-center gap-2 border border-white/35 bg-white/10 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs transition-all duration-200 hover:border-[#C6A449] hover:bg-white/20"
+                className="inline-flex items-center gap-2 border border-white/45 bg-[#0F1B35]/55 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-200 hover:border-[#C6A449] hover:bg-[#0F1B35]/80"
               >
                 <span>{t(homepage.heroSecondaryCtaText, lang)}</span>
               </a>
@@ -349,9 +338,9 @@ export function HeroSection({siteData, lang, onNavigate}: HeroSectionProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#25D366]/70 bg-[#25D366]/15 px-5 py-4 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs transition-all duration-200 hover:bg-[#25D366] hover:text-white hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 border border-[#25D366]/80 bg-[#0F1B35]/55 px-5 py-4 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-200 hover:bg-[#25D366] hover:text-white hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#25D366] transition-colors group-hover:text-white" aria-hidden="true" />
                   <span>{labels.whatsappUs}</span>
                 </a>
               )}
